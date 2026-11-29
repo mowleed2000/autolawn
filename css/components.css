@@ -580,11 +580,23 @@
 }
 
 .service-card {
-  padding: 1.85rem;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   height: 100%;
+}
+
+.service-card-photo {
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+  background: var(--color-brand-navy-50);
+}
+
+.service-card > div:not(.service-card-foot) {
+  padding: 1.5rem 1.85rem 0;
 }
 
 .service-card-top {
@@ -634,7 +646,7 @@
 }
 
 .service-card-foot {
-  margin-top: 1.5rem;
+  margin: 1.5rem 1.85rem 1.5rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-brand-navy-100);
   display: flex;
@@ -801,6 +813,32 @@
   }
 }
 
+.tyre-feature-image {
+  width: calc(100% + 4rem);
+  height: 11rem;
+  margin: -2rem -2rem 1.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+.tyre-detail-photo {
+  width: calc(100% + 5rem);
+  height: 12rem;
+  margin: -2.5rem -2.5rem 1.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+}
+
+.workflow-photo {
+  width: 100%;
+  height: clamp(12rem, 27vw, 22rem);
+  margin-top: 2.5rem;
+  object-fit: cover;
+  object-position: center 48%;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+}
+
 .tyre-sizes-table {
   display: grid;
   grid-template-columns: 1fr;
@@ -908,8 +946,18 @@
 /* --------------------------------------------------------------------------
    4-Step Workflow
    -------------------------------------------------------------------------- */
+.service-detail-photo {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+  margin: 2rem auto 0;
+  object-fit: cover;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-card);
+}
+
 .steps-grid {
-  margin-top: 3.5rem;
+  margin-top: 2rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
