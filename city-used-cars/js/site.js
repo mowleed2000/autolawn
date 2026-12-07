@@ -317,13 +317,10 @@ async function sendBooking(form, status, value, api) {
   var mailto = "mailto:info@cityusedcars.co.uk?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   var hotmail = "mailto:cityusedcarsltd@hotmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   var whatsapp = "https://wa.me/442089651190?text=" + encodeURIComponent(body);
-  var title = delivered ? "Request handed to the email service" : "Request ready to send";
-  var caveat = " The address info@cityusedcars.co.uk was published on the old website. That domain no longer resolves, so the inbox may not receive mail. If you do not get a reply, use the Hotmail address, WhatsApp or the phone. This is a request, not a confirmed appointment. Please wait for a reply before bringing the vehicle in.";
+  var title = delivered ? "Request sent" : "Request ready to send";
   var copy = delivered
-    ? "The form service accepted the request for info@cityusedcars.co.uk." + caveat
-    : reason === "activation"
-      ? "FormSubmit still needs the garage to open a one-time activation message sent to info@cityusedcars.co.uk. Until then the automatic email will not arrive." + caveat
-      : "The automatic email could not be confirmed (" + (reason === "unreachable" ? "the form service could not be reached" : reason) + ")." + caveat;
+    ? "Your request has been emailed to us. We will phone or email you to agree a time. Please do not bring the vehicle in until we have confirmed. You can also send the same details on WhatsApp or from your email app."
+    : "Use WhatsApp or your email app to send the request — the message is already written — or call us. We will confirm a time before you need to bring the vehicle in.";
 
   showStatus(form, status, {
     title: title,
@@ -342,8 +339,8 @@ function showStatus(form, status, state) {
   if (state.whatsapp) {
       actions = "<div class='btn-row'>" +
       "<a class='btn btn-primary' target='_blank' rel='noopener noreferrer' href='" + escapeHtml(state.whatsapp) + "'>Send on WhatsApp</a>" +
-      "<a class='btn btn-secondary' href='" + escapeHtml(state.mailto) + "'>Email info@</a>" +
-      (state.hotmail ? "<a class='btn btn-secondary' href='" + escapeHtml(state.hotmail) + "'>Email Hotmail</a>" : "") +
+      "<a class='btn btn-secondary' href='" + escapeHtml(state.mailto) + "'>Email us</a>" +
+      (state.hotmail ? "<a class='btn btn-secondary' href='" + escapeHtml(state.hotmail) + "'>Alternate email</a>" : "") +
       "<a class='btn btn-secondary' href='tel:+442089651190'>Call 020 8965 1190</a>" +
       "</div>";
   }

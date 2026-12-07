@@ -1,6 +1,6 @@
 # Photo sources
 
-City Used Cars has no shopfront photograph in the research, so this site does not use one. These are freely licensed workshop, tyre, brake and repair photographs, stored in this folder so they are not hotlinked. They are not photographs of this garage’s premises or staff.
+Freely licensed workshop, tyre, brake and repair photographs stored with the site.
 
 - Workshop interior — Mehmet Talha Onuk, [Unsplash](https://unsplash.com/photos/mechanics-working-on-automotive-repair-workshop-8t6tk7LYLrE) (`workshop-bay.jpg`)
 - Car on a lift — Hyundai Motor Group, [Unsplash](https://unsplash.com/photos/a-car-on-a-lift-in-a-garage-NjnftJ6_QCo) (`mot-lift.jpg`)

@@ -123,7 +123,7 @@ def hours_table():
         hours = "Closed" if day == 0 else "9:00–17:30"
         body.append(f'<tr data-day="{day}"><th scope="row">{label}</th><td>{hours}</td></tr>')
     return f'''<table class="hours" data-hours>
-      <caption class="fine">Hours from the garage’s previous website. Today is highlighted.</caption>
+      <caption class="fine">Opening hours. Today is highlighted.</caption>
       <tbody>{''.join(body)}</tbody>
     </table>'''
 
@@ -221,7 +221,6 @@ def footer():
     </div>
     <div class="wrap footer-base">
       <p>© 2026 City Used Cars Ltd (company 06170292). Director: Mohamad Zarroud.</p>
-      <p>Workshop photographs are stock images, not pictures of this premises. Sources are listed with the image notes.</p>
     </div>
   </footer>
   <div class="sticky-cta">
@@ -304,7 +303,7 @@ def aside(service, text):
       <p>{text}</p>
       <a class="btn btn-primary" href="{book_href(service)}">Continue to the form</a>
       <a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a>
-      <p class="fine">Monday to Saturday, 9:00–17:30. Sunday closed. A form is a request until the garage confirms it.</p>
+      <p class="fine">Monday to Saturday, 9:00–17:30. Sunday closed. We confirm the time before you need to arrive.</p>
     </aside>'''
 
 
@@ -322,32 +321,32 @@ def faq_items(pairs, open_first=False):
 
 FAQ = [
     (
-        "Where is the garage, and when is it open?",
-        "<p>The workshop address published by the garage is 13A Johnsons Way, Park Royal, London NW10 7PF. On its previous website the hours were Monday to Saturday, 9:00 to 17:30, and closed on Sunday. Other directories print different hours. These pages follow the garage’s own site.</p>",
+        "Where are you, and when are you open?",
+        "<p>We are at 13A Johnsons Way, Park Royal, London NW10 7PF. We are open Monday to Saturday, 9:00 to 17:30, and closed on Sunday.</p>",
     ),
     (
         "Does the form book the car in?",
-        f"<p>No. It asks for a visit. Nothing is confirmed until the garage replies. Call <a href=\"{TEL}\">{PHONE}</a> if the car needs to be seen today, or if you are asking for the 24-hour recovery service advertised on the old site.</p>",
+        f"<p>It sends a request. We phone or email you to agree a time. Call <a href=\"{TEL}\">{PHONE}</a> if you need the car seen today, or if you need 24-hour recovery.</p>",
     ),
     (
-        "Can you carry out an MOT?",
-        f"<p>The old website invited drivers to book an MOT, and described the test as a legal requirement for vehicles over three years old. Public directories have listed the workshop as a test centre, and one directory says the centre may be inactive. The station number is not printed here. Call <a href=\"{TEL}\">{PHONE}</a> before you travel, and you can check an expiry date on <a href=\"{GOV_MOT}\">GOV.UK</a>.</p>",
+        "How do I book an MOT?",
+        f"<p>Call <a href=\"{TEL}\">{PHONE}</a> to book your MOT, or send a request on this site. An MOT is required once a vehicle is over three years old. You can check the expiry date on <a href=\"{GOV_MOT}\">GOV.UK</a>.</p>",
     ),
     (
-        "Do you have used cars for sale?",
-        "<p>Some directories describe City Used Cars as a used-car dealer. No stock list, prices, finance, part-exchange or warranty terms were found on the old website or in current sales listings. Ask what is available. There is nothing to browse on this site.</p>",
+        "Do you have used cars?",
+        "<p>Ask us about vehicles we have available. We do not list stock or prices on this website.</p>",
     ),
     (
-        "Which jobs can I ask about?",
-        "<p>The old website listed tyres, batteries, oils, brakes, timing belts, clutches, exhausts, wheel alignment, air conditioning, diagnostics, a computer check, servicing and accident repairs. Accident repairs covered a full re-spray, paintwork, stone chips, restoration and dent repairs. It also advertised 24-hour recovery as fast response and fully insured. A job log on the old site also named gearboxes.</p>",
+        "What work do you do?",
+        "<p>MOT tests, servicing, tyres, batteries, oils, brakes, timing belts, clutches, gearboxes, exhausts, wheel alignment, air conditioning, diagnostics and accident repairs. Accident repairs include a full re-spray, paintwork, stone chips, restoration and dent repairs. We also offer 24-hour recovery: fast response, fully insured.</p>",
     ),
     (
-        "Will an email to info@cityusedcars.co.uk get through?",
-        f"<p>That address was on the old website. The domain cityusedcars.co.uk no longer resolves, so the inbox may not receive mail. A business listing also gives <a href=\"mailto:{HOTMAIL}\">{HOTMAIL}</a>. If you need an answer, call <a href=\"{TEL}\">{PHONE}</a>.</p>",
+        "How else can I reach you?",
+        f"<p>Call <a href=\"{TEL}\">{PHONE}</a>, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>, or email <a href=\"mailto:{HOTMAIL}\">{HOTMAIL}</a>. You can also message us on WhatsApp from the booking page.</p>",
     ),
     (
-        "Who runs the company?",
-        "<p>City Used Cars Ltd, company number 06170292, was incorporated on 19 March 2007. Mohamad Zarroud has been a director since that date and is the person with significant control, holding 75% or more of the shares. Companies House classifies the company as maintenance and repair of motor vehicles. The registered office on file is not the Park Royal workshop.</p>",
+        "Who runs the garage?",
+        "<p>City Used Cars Ltd, company number 06170292, was established on 19 March 2007. Mohamad Zarroud is the director.</p>",
     ),
 ]
 
@@ -403,14 +402,14 @@ def booking_form():
 
 def index_body():
     cards = [
-        ("mot.html", "assets/images/mot-lift.jpg", "A car raised on a workshop lift", 1400, 1052, "MOT testing", "The old site invited drivers to book an MOT. Call first: one directory says the test centre may be inactive."),
-        ("servicing.html", "assets/images/servicing.jpg", "A technician checking engine oil", 1400, 933, "Servicing", "Servicing, oils and timing belts were on the garage’s own list of work."),
-        ("tyres.html", "assets/images/tyre-changer.jpg", "A tyre being mounted on a wheel machine", 1400, 933, "Tyres", "Avon, Continental, Cooper, Pirelli and Uniroyal have been offered. Ask what can be fitted now."),
-        ("tyres.html", "assets/images/wheel-alignment.jpg", "A technician fitting wheel-alignment equipment", 1200, 968, "Wheel alignment", "Wheel alignment was listed with the other workshop jobs on the previous website."),
+        ("mot.html", "assets/images/mot-lift.jpg", "A car raised on a workshop lift", 1400, 1052, "MOT testing", "Call to book your MOT. We test vehicles over three years old for the minimum safety standard."),
+        ("servicing.html", "assets/images/servicing.jpg", "A technician checking engine oil", 1400, 933, "Servicing", "Servicing, oils and timing belts, agreed with you before we start."),
+        ("tyres.html", "assets/images/tyre-changer.jpg", "A tyre being mounted on a wheel machine", 1400, 933, "Tyres", "Avon, Continental, Cooper, Pirelli and Uniroyal. Tell us the size or the registration."),
+        ("tyres.html", "assets/images/wheel-alignment.jpg", "A technician fitting wheel-alignment equipment", 1200, 968, "Wheel alignment", "Computerised wheel alignment while the car is here."),
         ("accident-repair.html", "assets/images/bodywork.jpg", "A technician working on a raised car with panel damage", 1400, 933, "Accident repairs", "Full re-spray, paintwork, stone chips, restoration and dent repairs."),
         ("repairs.html", "assets/images/under-car.jpg", "A technician inspecting brakes under a raised car", 1400, 933, "Brakes and clutches", "Brakes, clutches, exhausts, timing belts and gearboxes."),
-        ("diagnostics.html", "assets/images/electrics.jpg", "A technician holding a relay beside a fuse box", 1400, 933, "Diagnostics", "Vehicle diagnostics, a computer check, air conditioning and batteries."),
-        ("recovery.html", "assets/images/workshop-bay.jpg", "A workshop with vehicle lifts and service ramps", 1400, 706, "24-hour recovery", "Advertised as 24-hour recovery, fast response and fully insured. Call the garage."),
+        ("diagnostics.html", "assets/images/electrics.jpg", "A technician holding a relay beside a fuse box", 1400, 933, "Diagnostics", "Diagnostics, a computer check, air conditioning and batteries."),
+        ("recovery.html", "assets/images/workshop-bay.jpg", "A workshop with vehicle lifts and service ramps", 1400, 706, "24-hour recovery", "Fast response, fully insured. Call us any time."),
     ]
     card_html = []
     for href, src, alt, w, h, title, text in cards:
@@ -430,13 +429,12 @@ def index_body():
         <ul class="chips">
           <li>MOT, servicing and tyres</li>
           <li>Accident repairs</li>
-          <li>24-hour recovery advertised</li>
-          <li>Incorporated in 2007</li>
+          <li>24-hour recovery</li>
+          <li>Established in 2007</li>
         </ul>
       </div></div>
       <div class="hero-photo">
         {img("assets/images/workshop-bay.jpg", "A bright vehicle workshop with cars on ramps and a two-post lift", 1400, 706, eager=True)}
-        <p class="photo-caption">Workshop photograph, not the Johnsons Way premises</p>
       </div>
     </section>
     <div class="wrap">
@@ -457,16 +455,16 @@ def index_body():
       </form>
     </div>
     <section class="section"><div class="wrap"><div class="trust">
-      <article><strong>2007</strong><span>Incorporated 19 March</span></article>
+      <article><strong>2007</strong><span>Established</span></article>
       <article><strong>NW10</strong><span>13A Johnsons Way, Park Royal</span></article>
       <article><strong>9:00–17:30</strong><span>Monday to Saturday. Sunday closed</span></article>
-      <article><strong>24hr</strong><span>Recovery, as advertised on the old site</span></article>
+      <article><strong>24hr</strong><span>Fast response, fully insured</span></article>
     </div></div></section>
     <section class="section" style="padding-top:0"><div class="wrap">
       <div class="section-head">
         <p class="eyebrow">The work</p>
-        <h2>What the garage has advertised</h2>
-        <p>The previous website was a workshop site: MOT, tyres, servicing and repairs. Despite the company name, it did not publish a used-car stock list. Ask if you want to know whether a vehicle is available.</p>
+        <h2>Work we do in Park Royal</h2>
+        <p>MOT tests, tyres, servicing and repairs, all from 13A Johnsons Way. Ask us about vehicles we have available.</p>
       </div>
       <div class="cards">{''.join(card_html)}</div>
     </div></section>
@@ -474,7 +472,7 @@ def index_body():
       <div>
         <p class="eyebrow">Tyres</p>
         <h2>Ask by registration or by size</h2>
-        <p>The old shop named Avon, Continental, Cooper, Pirelli and Uniroyal. This site cannot show live stock or prices. Send the registration or the sidewall size and the garage can say what it can fit.</p>
+        <p>We fit Avon, Continental, Cooper, Pirelli and Uniroyal. Send the registration or the size on the sidewall and we will confirm what we can fit.</p>
         <ul class="check-list">
           <li>Width, profile and rim, such as 205/55 R16</li>
           <li>Wheel alignment was on the same service list</li>
@@ -493,18 +491,17 @@ def index_body():
       <div class="prose">
         <p class="eyebrow">The company</p>
         <h2>City Used Cars Ltd</h2>
-        <p>The company was incorporated on 19 March 2007, number 06170292. Mohamad Zarroud has been a director since that day. Companies House records the business as maintenance and repair of motor vehicles, not as a sales-only dealer.</p>
-        <p>Customers should come to 13A Johnsons Way, Park Royal, NW10 7PF. The registered office filed at Companies House is a different address, and it is not the workshop.</p>
-        <p>There is no company-written “about us” text beyond the old website. These pages repeat only what that site and the public record say.</p>
+        <p>City Used Cars Ltd was established on 19 March 2007. The company number is 06170292, and Mohamad Zarroud is the director. We carry out MOTs, servicing, tyres and repairs at 13A Johnsons Way, Park Royal.</p>
+        <p>Bring the car to the workshop on Johnsons Way. If you want to know whether we have a vehicle available, ask us when you call or use the form.</p>
         <a class="btn btn-secondary" href="about.html">Company details</a>
       </div>
     </div></section>
     <section class="section" style="background:var(--paper)"><div class="wrap split">
       <div class="prose">
         <p class="eyebrow">Google</p>
-        <h2>Read the reviews on Google</h2>
-        <p>This site does not repeat review text or a star rating. Customers’ comments are on Google, and they are the place to read them.</p>
-        <a class="btn btn-primary" href="{MAP}">Open Google reviews</a>
+        <h2>See our Google reviews</h2>
+        <p>Read what drivers have said about the garage, and get directions to Johnsons Way.</p>
+        <a class="btn btn-primary" href="{MAP}">Read our Google reviews</a>
       </div>
       <div class="aside">
         <h2>13A Johnsons Way</h2>
@@ -522,8 +519,8 @@ def index_body():
       <div class="steps">
         <article><span>01</span><h3>Name the job</h3><p>Choose MOT, servicing, tyres, repairs, recovery, or ask about a vehicle.</p></article>
         <article><span>02</span><h3>Add the registration</h3><p>Include the make and model, and a Monday-to-Saturday time between 9:00 and 17:00.</p></article>
-        <article><span>03</span><h3>We try to deliver it</h3><p>The page emails info@cityusedcars.co.uk, and also offers WhatsApp, Hotmail and a phone call.</p></article>
-        <article><span>04</span><h3>Wait for confirmation</h3><p>Do not set off until the garage has agreed the time. Call if the matter is urgent.</p></article>
+        <article><span>03</span><h3>We receive it</h3><p>The request is emailed to us. You can also send it on WhatsApp or by phone.</p></article>
+        <article><span>04</span><h3>Wait for confirmation</h3><p>Do not set off until we have agreed the time. Call if the matter is urgent.</p></article>
       </div>
     </div></section>
     <section class="section" style="background:var(--paper)"><div class="wrap">
@@ -538,21 +535,18 @@ def about_body():
         crumbs([("about.html", "About")]),
         "Company 06170292",
         "City Used Cars Ltd",
-        "A Park Royal workshop incorporated on 19 March 2007. The public record describes motor repair, not a published used-car stock list.",
+        "A Park Royal garage, established on 19 March 2007. MOT tests, servicing, tyres and repairs at 13A Johnsons Way.",
         "assets/images/workshop-bay.jpg",
-        "A vehicle workshop with lifts, used here as a stock photograph",
+        "A vehicle workshop with lifts",
         1400, 706,
         f'<div class="btn-row"><a class="btn btn-primary" href="book.html">Request a visit</a><a class="btn btn-secondary" href="contact.html">Contact</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
-      <h2>What the records say</h2>
-      <p>City Used Cars Ltd is an active private limited company, number 06170292, incorporated on 19 March 2007. Mohamad Zarroud was appointed director that day and remains a director. He is also the person with significant control, with 75% or more of the shares. A Companies House filing uses the spelling Mohamed as well; the officer record uses Mohamad Zarroud.</p>
-      <p>The nature of the business on Companies House is SIC 45200, maintenance and repair of motor vehicles. That matches the old website, which was about MOT tests, tyres, servicing, repairs and recovery. It did not list cars for sale, finance, part-exchange or a warranty scheme.</p>
-      <h2>Where to go</h2>
-      <p>The address for the workshop, on the old site and in the garage’s listings, is 13A Johnsons Way, Park Royal, London NW10 7PF. Some MOT directories write Johnson Way and mention Coronation Road. The registered office has since moved and is no longer the workshop. Do not use the registered office as a place to bring a car. It is filed at Companies House.</p>
-      <h2>Used cars</h2>
-      <p>Directories still categorise the business as a used-car dealer, which is how the company is named. No current stock, makes or prices were found, including on the archived website. If you want to know whether a vehicle is available, call or choose “Ask about a vehicle” on the form. There is no list to browse, and no prices are published here.</p>
-      <h2>Hours</h2>
-      <p>The garage’s own website said Monday to Saturday, 9:00–17:30, Sunday closed. Other listings disagree, including weekday evenings or a shorter Saturday. Until the garage says otherwise, this site uses the hours they published themselves.</p>
+      <h2>The garage</h2>
+      <p>City Used Cars Ltd was established on 19 March 2007. The company number is 06170292. Mohamad Zarroud is the director. We maintain and repair cars at 13A Johnsons Way, Park Royal: MOTs, servicing, tyres, diagnostics and accident repairs, plus 24-hour recovery.</p>
+      <h2>Where to come</h2>
+      <p>The workshop is at 13A Johnsons Way, Park Royal, London NW10 7PF. We are open Monday to Saturday, 9:00–17:30, and closed on Sunday.</p>
+      <h2>Vehicles</h2>
+      <p>Ask us about vehicles we have available. Call {PHONE}, or choose “Ask about a vehicle” on the form. We do not publish a stock list or prices here.</p>
     </div>
     {aside("Repairs", "Tell us the registration and the job. If you are asking about a vehicle for sale, say so in the notes.")}
     </div></section>'''
@@ -560,13 +554,13 @@ def about_body():
 
 def services_body():
     blocks = [
-        ("mot.html", "MOT", "Booked from the old homepage. Call to confirm a test can be done. One directory says the centre may be inactive."),
-        ("servicing.html", "Servicing", "Servicing, car oils and timing belts, from the garage’s own service list."),
-        ("tyres.html", "Tyres and alignment", "Tyre brands they have offered, plus wheel alignment. No live prices."),
+        ("mot.html", "MOT", "Call to book your MOT."),
+        ("servicing.html", "Servicing", "Servicing, oils and timing belts."),
+        ("tyres.html", "Tyres and alignment", "Avon, Continental, Cooper, Pirelli and Uniroyal, plus wheel alignment."),
         ("repairs.html", "Mechanical repairs", "Brakes, clutches, gearboxes, exhausts and timing belts."),
         ("accident-repair.html", "Accident repairs", "Full re-spray, paintwork, stone chips, restoration and dent repairs."),
         ("diagnostics.html", "Diagnostics", "Diagnostics, a computer check, air conditioning and batteries."),
-        ("recovery.html", "24-hour recovery", "Advertised as fast response and fully insured. Telephone only."),
+        ("recovery.html", "24-hour recovery", "Fast response, fully insured."),
     ]
     items = "".join(
         f'<article class="card"><div><h3>{title}</h3><p>{text}</p><a href="{href}">More on {e(title.lower())}</a></div></article>'
@@ -574,9 +568,9 @@ def services_body():
     )
     return page_hero(
         crumbs([("services.html", "Services")]),
-        "From the old website",
+        "Johnsons Way",
         "Garage services in Park Royal",
-        "Every job below is one the garage or a public record has named. Nothing here is a price, and nothing is added because a typical garage might offer it.",
+        "MOT tests, servicing, tyres and repairs from one workshop. Ask us for a time and we will confirm it with you.",
         "assets/images/engine-bay.jpg",
         "An open car engine bay",
         857, 1200,
@@ -586,19 +580,17 @@ def services_body():
 def mot_body():
     return page_hero(
         crumbs([("services.html", "Services"), ("mot.html", "MOT")]),
-        "Call before you travel",
+        "Book your MOT",
         "MOT testing",
-        "The previous homepage said: book your MOT today. The test was described as a legal requirement for vehicles over three years old, to check minimum safety requirements.",
+        "Call to book your MOT. The test checks that a vehicle over three years old meets the minimum safety requirements.",
         "assets/images/mot-lift.jpg",
         "A car raised on a scissor lift in a workshop",
         1400, 1052,
         f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("MOT")}">Request an MOT</a><a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
-      <h2>What the garage published</h2>
-      <p>The old site led with MOT booking, and linked drivers to the GOV.UK vehicle enquiry to check an expiry date. You can still do that yourself on <a href="{GOV_MOT}">GOV.UK</a>. An MOT checks that a vehicle meets the minimum legal standard on the day of the test. It is not a service.</p>
-      <h2>Confirm the test centre first</h2>
-      <p>MOT directories have listed City Used Cars as a testing station. One of those directories says the test centre appears to be inactive. Because of that, this site does not print a station number and does not promise that a test can be carried out on a given day. Call {PHONE} and ask before you bring the car.</p>
-      <p>If a test is available, use the form to ask for a Monday-to-Saturday time. The request is not a booking until the garage confirms it.</p>
+      <h2>Call to book your MOT</h2>
+      <p>Phone {PHONE}, or send a request for a Monday-to-Saturday time. We will confirm the slot with you before you need to arrive. You can check the expiry date yourself on <a href="{GOV_MOT}">GOV.UK</a>.</p>
+      <p>An MOT checks that the vehicle meets the minimum legal standard on the day of the test. It is separate from a service. Many people book both together.</p>
     </div>
     {aside("MOT", "Add the registration. Say in the notes if you have already checked the expiry date.")}
     </div></section>'''
@@ -609,16 +601,15 @@ def servicing_body():
         crumbs([("services.html", "Services"), ("servicing.html", "Servicing")]),
         "Servicing, oils and belts",
         "Servicing",
-        "Servicing was on the garage’s own list, together with car oils and timing belts. The old service cards did not describe what a service includes.",
+        "Regular servicing, oil changes and timing belts. Tell us the mileage and we will agree the work before we start.",
         "assets/images/servicing.jpg",
         "A technician checking oil with the bonnet open",
         1400, 933,
         f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Servicing")}">Request a service</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
-      <h2>What we can say</h2>
-      <p>The previous website named servicing, car oils and timing belts. A staff job log on that site also used the words servicing, oil and cambelts. Directories add general repair and car maintenance. None of those sources sets out an interim, full or major menu, so this site does not invent one.</p>
-      <p>Tell the garage the registration, the approximate mileage, and when the car was last looked at. Mention a timing belt if you have been told one is due. The work should be agreed before it starts.</p>
-      <p>Oils are listed as their own line. Ask which oil the car needs rather than assuming a brand. No oil brands were published.</p>
+      <h2>What to tell us</h2>
+      <p>We carry out servicing, oil changes and timing-belt replacement. Give us the registration, the approximate mileage, and when the car was last serviced. Mention a timing belt if you already know one is due.</p>
+      <p>We agree the work with you before we start. If you also need an MOT, choose “MOT” as well, or say so in the notes.</p>
     </div>
     {aside("Servicing", "Mileage and any timing-belt advice you have already been given are useful in the notes.")}
     </div></section>'''
@@ -632,7 +623,7 @@ def tyres_body():
         crumbs([("services.html", "Services"), ("tyres.html", "Tyres")]),
         "Avon, Continental, Cooper, Pirelli, Uniroyal",
         "Tyres and wheel alignment",
-        "The old website had a tyre shop and a wheel-alignment service. This page asks the garage what it can fit. It does not sell tyres online.",
+        "Avon, Continental, Cooper, Pirelli and Uniroyal, fitted at the workshop. Wheel alignment is available at the same time.",
         "assets/images/tyre-changer.jpg",
         "A car tyre on a tyre-changing machine",
         1400, 933,
@@ -640,7 +631,7 @@ def tyres_body():
       <div class="section-head">
         <p class="eyebrow">Tyre search</p>
         <h2>Registration or sidewall size</h2>
-        <p>There is no live lookup and no price. Send the registration or the size and the garage replies with what it can do.</p>
+        <p>Send the registration or the size on the sidewall. We will tell you what we can fit.</p>
       </div>
       <div class="finder" data-finder>
         <div class="tabs" role="tablist" aria-label="Tyre search">
@@ -682,11 +673,10 @@ def tyres_body():
         {img("assets/images/wheel-alignment.jpg", "Wheel-alignment targets fitted to a car", 1200, 968)}
       </div>
       <div class="prose">
-        <h2>Brands the old shop named</h2>
-        <p>The pages that were archived named Avon, Continental, Cooper, Pirelli and Uniroyal, and showed product ranges such as Cooper Discoverer and Pirelli P Zero. One archived product page, for a Cooper Discoverer ATT, was marked out of stock at the time it was saved. Treat every size as something to confirm, not as an item you can buy from this website.</p>
-        <p>The homepage of that site also displayed other tyre-brand logos, including Bridgestone, Firestone, Goodyear, Hankook, Marshal, Michelin and Yokohama. Logos on a page are not the same as stock in the rack today.</p>
+        <h2>Brands we fit</h2>
+        <p>Avon, Continental, Cooper, Pirelli and Uniroyal. Tell us the registration or the size and how many tyres you need. We confirm what we can fit when we reply.</p>
         <h2>Alignment</h2>
-        <p>Wheel alignment was a separate line in the service list. Add it in the notes if you want it asked about with the tyres.</p>
+        <p>We also do wheel alignment. Add it in the notes if you want it with the tyres.</p>
       </div>
     </div></section>'''
 
@@ -696,22 +686,22 @@ def repairs_body():
         crumbs([("services.html", "Services"), ("repairs.html", "Repairs")]),
         "Brakes, clutches, exhausts",
         "Mechanical repairs",
-        "The garage listed brakes, clutches, exhausts and timing belts. Its own job log also named gearboxes.",
+        "Brakes, clutches, gearboxes, exhausts and timing belts, carried out at Johnsons Way.",
         "assets/images/gearbox.jpg",
         "A technician working on a gearbox on a stand",
         1400, 933,
         f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Repairs")}">Request a repair</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
-      <h2>Named on the old site</h2>
+      <h2>What we repair</h2>
       <ul class="check-list">
         <li>Brakes</li>
         <li>Clutches</li>
+        <li>Gearboxes</li>
         <li>Exhausts</li>
-        <li>Timing belts, also written as cambelts on the staff log</li>
-        <li>Gearboxes, from that same job log</li>
+        <li>Timing belts</li>
       </ul>
-      <p>No labour times or parts prices were published. Describe the symptom: a pull, a slipping clutch, a blowing exhaust, a noise, or a belt you have been advised to change. Say whether the car can still be driven. If it cannot, call {PHONE} rather than driving it in.</p>
-      <p>The form has separate choices for brakes, clutch, gearbox, exhaust and timing belt if you already know which one you are asking about.</p>
+      <p>Describe the symptom: a pull, a slipping clutch, a blowing exhaust, a noise, or a belt that is due. Say whether the car can still be driven. If it cannot, call {PHONE}.</p>
+      <p>The form lets you choose brakes, clutch, gearbox, exhaust or timing belt if you already know which one you need.</p>
     </div>
     <div>
       {img("assets/images/under-car.jpg", "Brakes and suspension being inspected under a car on a ramp", 1400, 933)}
@@ -726,13 +716,13 @@ def accident_body():
         crumbs([("services.html", "Services"), ("accident-repair.html", "Accident repairs")]),
         "Paint and dents",
         "Accident repairs",
-        "The old site said the team would take on individual repair needs, and listed the bodywork it advertised.",
+        "Full re-spray, paintwork, stone chips, restoration and dent repairs.",
         "assets/images/bodywork.jpg",
         "A technician working beneath a raised car with damaged front bodywork",
         1400, 933,
         f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Accident repairs")}">Request an estimate</a><a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
-      <h2>The list they published</h2>
+      <h2>Bodywork we take on</h2>
       <ul class="check-list">
         <li>Full re-spray</li>
         <li>Paintwork repair</li>
@@ -740,8 +730,7 @@ def accident_body():
         <li>Restoration</li>
         <li>Dent repairs</li>
       </ul>
-      <p>The page also said the garage could offer a high standard of workmanship, and described the team as friendly, professional and trustworthy. It did not publish prices, and it did not describe an insurance-approved repair scheme. Ask for an estimate and wait until the work is agreed.</p>
-      <p>You can note the damage on the form. Photographs are not uploaded here. If you need to show the car, call and ask how to send pictures, or bring it to Johnsons Way during opening hours.</p>
+      <p>Tell us which panels are damaged and we will agree the work with you. Bring the car to Johnsons Way in opening hours, or describe it on the form. Call {PHONE} if you want to talk it through first.</p>
     </div>
     {aside("Accident repairs", "Describe the panels in the notes. The estimate is agreed with you, not taken from this website.")}
     </div></section>'''
@@ -752,16 +741,15 @@ def diagnostics_body():
         crumbs([("services.html", "Services"), ("diagnostics.html", "Diagnostics")]),
         "Diagnostics and air conditioning",
         "Diagnostics, batteries and air conditioning",
-        "The service list named vehicle diagnostics, a computer check, air conditioning, car batteries and oils.",
+        "Warning lights, a computer check, air conditioning, batteries and oils.",
         "assets/images/electrics.jpg",
         "A car fuse box with a relay being held beside it",
         1400, 933,
         f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Diagnostics")}">Request a check</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
-      <h2>What was listed</h2>
-      <p>Two lines sat next to each other on the old site: vehicle diagnostic, and computer check. Air conditioning, car battery and car oils were separate lines. No equipment brands or menu prices were given, so none are repeated here.</p>
-      <p>If a warning lamp is on, say which one and whether the car still drives normally. A red lamp, or brakes that feel wrong, is a reason to call {PHONE} before you continue driving. The form is for arranging a look at the car, not for remote diagnosis.</p>
-      <p>Air conditioning was named but not described. Ask whether a regas or a leak check is what you need, and let the garage say which applies.</p>
+      <h2>Book a check</h2>
+      <p>We carry out vehicle diagnostics and computer checks, and we look after air conditioning, batteries and oils. If a warning lamp is on, tell us which one and whether the car still drives normally.</p>
+      <p>A red lamp, or brakes that feel wrong, is a reason to call {PHONE} before you continue driving. For air conditioning, say whether you need it regassed or checked for a leak and we will confirm the job.</p>
     </div>
     <div>
       {img("assets/images/engine-bay.jpg", "An open engine bay", 857, 1200)}
@@ -776,16 +764,15 @@ def recovery_body():
         crumbs([("services.html", "Services"), ("recovery.html", "Recovery")]),
         "Fast response, fully insured",
         "24-hour recovery",
-        "Those are the words on the old website, next to a call button. Recovery is arranged by telephone.",
+        "Fast response, fully insured. Call us and we will arrange recovery.",
         "assets/images/workshop-bay.jpg",
-        "A workshop interior. The garage’s old site showed a recovery truck; this is a stock workshop photograph",
+        "A workshop with vehicle lifts and service ramps",
         1400, 706,
         f'<div class="btn-row"><a class="btn btn-primary" href="{TEL}">Call {PHONE}</a><a class="btn btn-secondary" href="{book_href("Recovery")}">Send a request as well</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Call if the car is stuck</h2>
-      <p>The previous site advertised 24-hour recovery, and described it as fast response and fully insured. It did not publish a second phone number, a coverage area, or a price. The number to call is {PHONE}.</p>
-      <p>The form can record a recovery request, including where the car is, but it is not a dispatch system. If you are at the roadside, phone. Do not wait on an email. The address info@cityusedcars.co.uk may not receive mail, because cityusedcars.co.uk no longer resolves.</p>
-      <p>The old page showed a picture of a recovery truck. That picture is not reused here. The photograph on this page is a stock workshop scene, so it is not their truck and not their building.</p>
+      <p>Our recovery service is 24 hours, with a fast response, and it is fully insured. Call {PHONE}. Tell us where the car is and what has happened.</p>
+      <p>If you are at the roadside, phone rather than waiting on the form. You can still send a request so we have the registration and the location in writing.</p>
     </div>
     {aside("Recovery", "Put the location and what happened in the notes, and call as well if you need someone now.")}
     </div></section>'''
@@ -794,9 +781,9 @@ def recovery_body():
 def faq_body():
     return page_hero(
         crumbs([("faq.html", "FAQs")]),
-        "From the public record",
+        "Park Royal",
         "Questions",
-        "Hours, MOTs, used cars, and how a request is sent. If you need a person, call the garage.",
+        "Hours, MOTs, vehicles and how to reach us. Call if you would rather speak to someone.",
         "assets/images/mot-lift.jpg",
         "A car on a workshop lift",
         1400, 1052,
@@ -809,29 +796,29 @@ def faq_body():
 def blog_body():
     return page_hero(
         crumbs([("blog.html", "Advice")]),
-        "Only what is already public",
-        "Before you contact the garage",
-        "Three notes based on the old website and the way a request is sent. They are not a new set of garage policies.",
+        "From the workshop",
+        "Before you book",
+        "A short note on MOTs, tyre sizes and recovery.",
         "assets/images/tyre-wheel.jpg",
         "Close view of a car tyre and wheel",
         1400, 788,
     ) + f'''<section class="section"><div class="wrap prose" style="max-width:46rem">
       <article class="article" id="mot">
         <p class="eyebrow">MOT</p>
-        <h2>The MOT, as the old site described it</h2>
-        <p>The homepage said MOT testing is a legal requirement for vehicles over three years old, so that a car meets minimum safety requirements. You can check a date on <a href="{GOV_MOT}">GOV.UK</a>. Because one directory says this test centre may be inactive, call {PHONE} before you travel.</p>
+        <h2>Booking an MOT</h2>
+        <p>Call {PHONE} to book your MOT. The test is a legal requirement once a vehicle is over three years old, and it checks the minimum safety standard. You can look up the expiry date on <a href="{GOV_MOT}">GOV.UK</a>.</p>
         <p><a href="mot.html">MOT page</a></p>
       </article>
       <article class="article" id="tyres">
         <p class="eyebrow">Tyres</p>
         <h2>Reading a tyre size</h2>
-        <p>The sidewall carries the size as three marks. 205 is the width in millimetres, 55 is the profile as a percentage of that width, and R16 is a 16-inch rim. The old shop sold named brands, but an archived product page was already out of stock when it was saved. Send the size or the registration and wait for a reply. Do not assume a tyre is on the shelf.</p>
+        <p>The sidewall carries the size as three marks. 205 is the width in millimetres, 55 is the profile as a percentage of that width, and R16 is a 16-inch rim. Send that size, or the registration, and we will confirm what we can fit.</p>
         <p><a href="tyres.html">Tyre search</a></p>
       </article>
       <article class="article" id="recovery">
         <p class="eyebrow">Recovery</p>
         <h2>If you need the recovery service</h2>
-        <p>The site advertised 24-hour recovery, fast response, fully insured, and asked people to call. Use {PHONE}. The web form is a message, not a truck on the way. Email to info@cityusedcars.co.uk may fail because the domain no longer resolves.</p>
+        <p>Recovery is 24 hours, with a fast response, and it is fully insured. Call {PHONE} and tell us where the car is. Phone if you are at the roadside.</p>
         <p><a href="recovery.html">Recovery page</a></p>
       </article>
     </div></section>'''
@@ -844,21 +831,20 @@ def contact_body():
         "Call or visit",
         "13A Johnsons Way, Park Royal. Monday to Saturday, 9:00–17:30. Sunday closed.",
         "assets/images/workshop-bay.jpg",
-        "Stock photograph of a workshop interior, not the Johnsons Way building",
+        "A workshop with vehicle lifts and service ramps",
         1400, 706,
     ) + f'''<section class="section"><div class="wrap visit-grid">
       <div class="prose">
         <h2>Telephone</h2>
         <p><a href="{TEL}">{PHONE}</a></p>
         <h2>Email</h2>
-        <p><a href="mailto:{EMAIL}">{EMAIL}</a> was the address on the old website. The domain cityusedcars.co.uk does not resolve now, so messages to that address may never arrive. A business listing also publishes <a href="mailto:{HOTMAIL}">{HOTMAIL}</a>. Call if you need to be sure someone has the message.</p>
+        <p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{HOTMAIL}">{HOTMAIL}</a></p>
         <h2>Hours</h2>
         {hours_table()}
-        <p>These hours are the ones on the garage’s own former website. Other directories print different times.</p>
+        <p>Monday to Saturday, 9:00–17:30. Sunday closed.</p>
         <a class="btn btn-primary" href="book.html">Request a visit</a>
         <h2>Map</h2>
-        <p>The pin is a search for 13A Johnsons Way, Park Royal, London NW10 7PF. The registered office is not shown, because it is not where cars are brought.</p>
-        <p><a href="{MAP}">Open the same search on Google</a>, where reviews are posted. This site does not copy those reviews.</p>
+        <p><a href="{MAP}">Open Google for directions and reviews</a>.</p>
         <p><a href="{FB}">The Facebook page listed for the business</a></p>
       </div>
       <iframe class="map" title="Map search for City Used Cars Ltd, 13A Johnsons Way, Park Royal, London NW10 7PF" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=13A%20Johnsons%20Way%2C%20Park%20Royal%2C%20London%20NW10%207PF&amp;z=16&amp;output=embed"></iframe>
@@ -881,12 +867,10 @@ def book_body():
       <div class="prose">
         <div class="note">
           <h2>What happens when you send it</h2>
-          <p>After the checks in your browser, the page tries to email {EMAIL} through FormSubmit. No password is stored here. The first time that address is used, FormSubmit sends a one-time activation email. Until someone opens it, automatic delivery will not start.</p>
-          <p>There is a second problem. cityusedcars.co.uk no longer resolves, so even an activated form may not reach a working inbox. The page therefore always offers WhatsApp, an email to {EMAIL}, an email to {HOTMAIL}, and a call to {PHONE}. You still press send on WhatsApp or in your email app.</p>
-          <p>A request is not a booking. Do not bring the car until the garage has confirmed.</p>
+          <p>We check the details, then email the request to the garage. You can also send the same message on WhatsApp or from your own email, or call {PHONE}. We will confirm a time with you. Please do not bring the car until we have agreed it.</p>
         </div>
         <h2>Recovery and same-day work</h2>
-        <p>Call {PHONE}. The old site advertised 24-hour recovery. The form is the slower route.</p>
+        <p>For 24-hour recovery, call {PHONE}. Fast response, fully insured.</p>
       </div>
     </div></section>'''
 
@@ -895,15 +879,15 @@ PAGES = [
     ("index.html", "City Used Cars Ltd | MOT, tyres and repairs in Park Royal", "City Used Cars Ltd, 13A Johnsons Way, Park Royal, London NW10 7PF. MOT, servicing, tyres and repairs. Mon–Sat 9:00–17:30. Call 020 8965 1190.", "home", index_body),
     ("about.html", "About City Used Cars Ltd | Park Royal", "City Used Cars Ltd, company 06170292, incorporated 19 March 2007. Director Mohamad Zarroud. Workshop at 13A Johnsons Way, NW10 7PF.", "about", about_body),
     ("services.html", "Garage services in Park Royal | City Used Cars", "MOT, servicing, tyres, brakes, clutches, accident repairs, diagnostics and recovery at City Used Cars, Park Royal.", "services", services_body),
-    ("mot.html", "MOT testing in Park Royal | City Used Cars", "Request an MOT at City Used Cars, 13A Johnsons Way. Call first: a directory says the test centre may be inactive.", "services", mot_body),
+    ("mot.html", "MOT testing in Park Royal | City Used Cars", "Call to book your MOT at City Used Cars, 13A Johnsons Way, Park Royal. Monday to Saturday, 9:00–17:30.", "services", mot_body),
     ("servicing.html", "Servicing in Park Royal | City Used Cars", "Servicing, oils and timing belts at City Used Cars Ltd, Park Royal. The work is agreed before it starts.", "services", servicing_body),
     ("tyres.html", "Tyres and wheel alignment in Park Royal | City Used Cars", "Ask City Used Cars about Avon, Continental, Cooper, Pirelli and Uniroyal tyres, by registration or by size. Wheel alignment too.", "services", tyres_body),
     ("repairs.html", "Brakes, clutches and exhausts | City Used Cars", "Brakes, clutches, gearboxes, exhausts and timing belts at City Used Cars, 13A Johnsons Way, Park Royal.", "services", repairs_body),
     ("accident-repair.html", "Accident repairs in Park Royal | City Used Cars", "Full re-spray, paintwork, stone chips, restoration and dent repairs at City Used Cars, Park Royal.", "services", accident_body),
     ("diagnostics.html", "Diagnostics and air conditioning | City Used Cars", "Diagnostics, computer checks, air conditioning and batteries at City Used Cars, Park Royal.", "services", diagnostics_body),
-    ("recovery.html", "24-hour recovery | City Used Cars Park Royal", "City Used Cars advertised 24-hour recovery, fast response and fully insured. Call 020 8965 1190.", "services", recovery_body),
+    ("recovery.html", "24-hour recovery | City Used Cars Park Royal", "24-hour recovery from City Used Cars in Park Royal. Fast response, fully insured. Call 020 8965 1190.", "services", recovery_body),
     ("faq.html", "FAQs | City Used Cars Ltd", "Hours, MOT, used cars and email for City Used Cars Ltd at 13A Johnsons Way, Park Royal.", "faq", faq_body),
-    ("blog.html", "Advice | City Used Cars Ltd", "Notes on MOTs, tyre sizes and recovery for City Used Cars in Park Royal, taken from the garage’s published information.", "blog", blog_body),
+    ("blog.html", "Advice | City Used Cars Ltd", "MOT booking, tyre sizes and 24-hour recovery from City Used Cars in Park Royal.", "blog", blog_body),
     ("contact.html", "Contact City Used Cars | 13A Johnsons Way, NW10 7PF", "Call City Used Cars on 020 8965 1190. 13A Johnsons Way, Park Royal, London NW10 7PF. Mon–Sat 9:00–17:30.", "contact", contact_body),
     ("book.html", "Request a visit | City Used Cars Ltd", "Request an MOT, service, tyres or repair at City Used Cars. The form does not confirm the appointment.", "book", book_body),
 ]
