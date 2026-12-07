@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="City Used Cars">
+  <rect width="64" height="64" rx="14" fill="#FDD40A"/>
+  <path fill="#005438" d="M6 36c0-2 1.2-3.2 3-3.6l6.2-1.2 4.6-8.2c.8-1.4 2.2-2.2 3.8-2.2h12.2c1.4 0 2.8.6 3.6 1.8l4.6 6.2H52c2.4.2 4.2 2 4.6 4.2.2 1.2 0 2.2-.2 3.2H6.4C6 38.2 6 37.2 6 36z"/>
+  <path fill="#FDD40A" d="M24.6 24.2h10.2c.8 0 1.4.4 1.8 1l3.2 4.6H22.2l2.4-5.6z"/>
+  <circle cx="18" cy="42" r="6.2" fill="#FDD40A" stroke="#005438" stroke-width="2.6"/>
+  <circle cx="46" cy="42" r="6.2" fill="#FDD40A" stroke="#005438" stroke-width="2.6"/>
+  <circle cx="18" cy="42" r="2" fill="#005438"/>
+  <circle cx="46" cy="42" r="2" fill="#005438"/>
+</svg>
