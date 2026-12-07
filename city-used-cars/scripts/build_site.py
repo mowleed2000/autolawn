@@ -440,7 +440,7 @@ def index_body():
     <div class="wrap">
       <form class="quick-book" action="book.html" method="get">
         <h2>Start a request</h2>
-        <p class="fine">Choose the job and add the registration. You will add your name and a time on the next page. The garage confirms by phone or email.</p>
+        <p class="fine">Choose the job and add the registration. You will add your name and a time on the next page. We confirm by phone or email.</p>
         <div class="quick-grid">
           <label>Service<select name="service">{options(SERVICES, "Choose a service")}</select></label>
           <div>
