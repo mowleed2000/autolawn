@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mowleed2000.github.io/autolawn/city-used-cars/sitemap.xml
