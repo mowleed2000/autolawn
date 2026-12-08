@@ -144,17 +144,17 @@
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="tel:+442088941951">
-          <span>Call the garage</span>
+          <span>Call us</span>
           <strong>020 8894 1951</strong>
         </a>
-        <a class="btn btn-primary" href="book.html">Book a visit</a>
+        <a class="btn btn-primary" href="book.html">Book now</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><i></i></button>
       </div>
     </div>
   </header>
   <div id="mobile-nav" class="drawer" hidden>
     <nav aria-label="Mobile">
-      <a href="index.html">Home</a><a href="about.html">About</a><p class="drawer-label">Services</p><a class="drawer-sub" href="services.html">All services</a><a class="drawer-sub" href="mot.html">MOT testing</a><a class="drawer-sub" href="servicing.html">Servicing</a><a class="drawer-sub" href="tyres.html">Tyres and alignment</a><a class="drawer-sub" href="accident-repair.html">Bodywork and spraying</a><a class="drawer-sub" href="clutch.html">Clutches and gearboxes</a><a class="drawer-sub" href="engine.html">Brakes and diagnostics</a><a href="faq.html">FAQs</a><a href="blog.html">Advice</a><a href="contact.html">Contact</a><a href="tel:+442088941951">Call 020 8894 1951</a><a href="book.html">Book a visit</a>
+      <a href="index.html">Home</a><a href="about.html">About</a><p class="drawer-label">Services</p><a class="drawer-sub" href="services.html">All services</a><a class="drawer-sub" href="mot.html">MOT testing</a><a class="drawer-sub" href="servicing.html">Servicing</a><a class="drawer-sub" href="tyres.html">Tyres and alignment</a><a class="drawer-sub" href="accident-repair.html">Bodywork and spraying</a><a class="drawer-sub" href="clutch.html">Clutches and gearboxes</a><a class="drawer-sub" href="engine.html">Brakes and diagnostics</a><a href="faq.html">FAQs</a><a href="blog.html">Advice</a><a href="contact.html">Contact</a><a href="tel:+442088941951">Call 020 8894 1951</a><a href="book.html">Book now</a>
     </nav>
   </div>
   <main id="main">
@@ -165,8 +165,8 @@
           <h1>Honest work from a Hounslow garage.</h1>
           <p class="lede">Woodlawn Auto Centre is a family-run workshop for MOT tests, servicing, tyres and repairs. Rated 4.4 from 213+ Google reviews. Open Monday to Saturday, 09:00–18:00.</p>
           <div class="btn-row">
-          <a class="btn btn-primary" href="book.html">Book a visit</a>
-          <a class="btn btn-secondary" href="tel:+442088941951">Call 020 8894 1951</a>
+          <a class="btn btn-primary" href="book.html">Book now</a>
+          <a class="btn btn-secondary" href="tel:+442088941951">Call us</a>
         </div>
           <ul class="chips">
             <li>Class 3 and Class 4 MOTs</li>
@@ -183,11 +183,18 @@
     </section>
     <div class="wrap">
       <form class="quick-book" action="book.html" method="get">
-        <h2>Start a booking</h2>
-        <p class="fine">Tell us the job and the registration. You will add your name and a time on the next page. We then confirm by phone or email.</p>
+        <h2>Book online</h2>
+        <p class="fine">Enter your reg, choose a service, then pick a date. You will add your details on the next page. We confirm by phone or email.</p>
         <div class="quick-grid">
+          <div>
+            <label for="quick-reg">Enter your reg</label>
+            <div class="plate">
+              <span aria-hidden="true">GB</span>
+              <input id="quick-reg" name="reg" autocapitalize="characters" autocomplete="off" placeholder="AB12 CDE" required>
+            </div>
+          </div>
           <label>Service
-            <select name="service"><option value="">Choose a service</option>
+            <select name="service" required><option value="">Choose a service</option>
 <option value="MOT">MOT</option>
 <option value="Servicing">Servicing</option>
 <option value="Tyres">Tyres</option>
@@ -197,17 +204,10 @@
 <option value="Clutch and gearbox">Clutch and gearbox</option>
 <option value="Brakes and diagnostics">Brakes and diagnostics</option></select>
           </label>
-          <div>
-            <label for="quick-reg">Registration</label>
-            <div class="plate">
-              <span aria-hidden="true">GB</span>
-              <input id="quick-reg" name="reg" autocapitalize="characters" autocomplete="off" placeholder="AB12 CDE">
-            </div>
-          </div>
-          <label>Preferred date
-            <input name="date" type="date" data-visit-date>
+          <label>Date
+            <input name="date" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off">
           </label>
-          <button class="btn btn-primary" type="submit">Continue</button>
+          <button class="btn btn-primary" type="submit">Book now</button>
         </div>
       </form>
     </div>
@@ -233,42 +233,42 @@
           <div>
             <h3>MOT testing</h3>
             <p>Class 4 cars and Class 3 three-wheelers at DVSA station 18611. We explain any failure before repair work is suggested.</p>
-            <a href="mot.html">Read about mot testing <span aria-hidden="true">→</span></a>
+            <a href="mot.html">Find out more <span aria-hidden="true">→</span></a>
           </div>
         </article><article class="card">
           <img src="assets/images/servicing.jpg" alt="A technician checking a car engine with the bonnet open" width="1400" height="933" loading="lazy" decoding="async">
           <div>
             <h3>Servicing</h3>
             <p>Interim, full and major services following the schedule for your car, agreed before we start.</p>
-            <a href="servicing.html">Read about servicing <span aria-hidden="true">→</span></a>
+            <a href="servicing.html">Find out more <span aria-hidden="true">→</span></a>
           </div>
         </article><article class="card">
           <img src="assets/images/tyre-changer.jpg" alt="A technician mounting a tyre on a wheel with a tyre machine" width="1400" height="933" loading="lazy" decoding="async">
           <div>
             <h3>Tyres</h3>
             <p>New and part-worn tyres, balancing and valves. Search by registration or by the size on the sidewall.</p>
-            <a href="tyres.html">Read about tyres <span aria-hidden="true">→</span></a>
+            <a href="tyres.html">Find out more <span aria-hidden="true">→</span></a>
           </div>
         </article><article class="card">
           <img src="assets/images/wheel-alignment.jpg" alt="A technician fitting alignment targets to a car wheel" width="1200" height="968" loading="lazy" decoding="async">
           <div>
             <h3>Wheel alignment</h3>
             <p>Computerised wheel alignment, as advertised on the fascia, to help stop the car pulling and wearing tyres unevenly.</p>
-            <a href="tyres.html">Read about wheel alignment <span aria-hidden="true">→</span></a>
+            <a href="tyres.html">Find out more <span aria-hidden="true">→</span></a>
           </div>
         </article><article class="card">
           <img src="assets/images/bodywork.jpg" alt="A technician working on a raised car with front-end panel damage" width="1400" height="933" loading="lazy" decoding="async">
           <div>
             <h3>Bodywork</h3>
             <p>Dents, panels and spraying. Bring the car in, or send photographs for an estimate.</p>
-            <a href="accident-repair.html">Read about bodywork <span aria-hidden="true">→</span></a>
+            <a href="accident-repair.html">Find out more <span aria-hidden="true">→</span></a>
           </div>
         </article><article class="card">
           <img src="assets/images/under-car.jpg" alt="A technician inspecting brakes and suspension under a car on a ramp" width="1400" height="933" loading="lazy" decoding="async">
           <div>
             <h3>Brakes and diagnostics</h3>
             <p>Pads, discs and warning lights. We read the fault and check the car before recommending parts.</p>
-            <a href="engine.html">Read about brakes and diagnostics <span aria-hidden="true">→</span></a>
+            <a href="engine.html">Find out more <span aria-hidden="true">→</span></a>
           </div>
         </article></div>
       </div>
@@ -285,7 +285,7 @@
             <li>Computerised wheel alignment while the car is here</li>
           </ul>
           <div class="btn-row" style="margin-top:1rem">
-            <a class="btn btn-light" href="tyres.html">Open the tyre section</a>
+            <a class="btn btn-light" href="tyres.html">Tyres and alignment</a>
           </div>
         </div>
         <div class="tyre-photos">
@@ -353,15 +353,15 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">How a visit works</p>
-          <h2>Request, confirm, then bring the car</h2>
-          <p>There is no automatic diary on this website. The form is how you ask for a time. We confirm it with you.</p>
+          <p class="eyebrow">How booking works</p>
+          <h2>Book online, then we confirm</h2>
+          <p>Enter your reg, choose a service and a time, then add your details. We confirm the booking by phone or email.</p>
         </div>
         <div class="steps">
-          <article><span>01</span><h3>Tell us the job</h3><p>Choose MOT, servicing, tyres or repairs, and add the registration, make and model.</p></article>
-          <article><span>02</span><h3>Pick a time that suits</h3><p>Choose a Monday-to-Saturday date and a time between 09:00 and 17:30.</p></article>
-          <article><span>03</span><h3>We confirm</h3><p>We phone or email to say whether that slot is free. Please wait for that reply before you set off.</p></article>
-          <article><span>04</span><h3>We agree the work</h3><p>At the garage we inspect the car and agree anything extra before tools come out. You leave with the paperwork for the job.</p></article>
+          <article><span>01</span><h3>Enter your reg</h3><p>Add the registration and the make and model.</p></article>
+          <article><span>02</span><h3>Choose a service and a time</h3><p>MOT, servicing, tyres or repairs, on a Monday to Saturday between 09:00 and 17:30.</p></article>
+          <article><span>03</span><h3>Add your details</h3><p>Your name, phone number and email address, so we can confirm.</p></article>
+          <article><span>04</span><h3>We confirm</h3><p>We phone or email to agree the time. Please wait for that reply before you set off. At the garage we agree any extra work before we start.</p></article>
         </div>
       </div>
     </section>
@@ -407,7 +407,7 @@
             <h2>644 Hanworth Road</h2>
             <p>Hounslow, TW4 5NP. Forecourt drop-off in front of the workshop.</p>
             <table class="hours" data-hours>
-              <caption class="fine">Opening hours. Today is highlighted when you view this page.</caption>
+              <caption class="fine">Opening hours. Today is highlighted.</caption>
               <tbody>
                 <tr data-day="1"><th scope="row">Monday</th><td>09:00–18:00</td></tr>
                 <tr data-day="2"><th scope="row">Tuesday</th><td>09:00–18:00</td></tr>
@@ -431,7 +431,7 @@
         <p>Family-run MOT station and repair garage at 644 Hanworth Road, Hounslow. DVSA testing station 18611. Rated 4.4 from 213+ Google reviews.</p>
       </div>
       <div>
-        <h2>Visit</h2>
+        <h2>Find us</h2>
         <ul>
           <li>644 Hanworth Rd, Hounslow TW4 5NP</li>
           <li><a href="tel:+442088941951">020 8894 1951</a></li>
@@ -452,12 +452,12 @@
 <li><a href="engine.html">Brakes and diagnostics</a></li></ul>
       </div>
       <div>
-        <h2>Customers</h2>
+        <h2>Book</h2>
         <ul>
-          <li><a href="book.html">Request a booking</a></li>
+          <li><a href="book.html">Book now</a></li>
           <li><a href="faq.html">FAQs</a></li>
           <li><a href="blog.html">Workshop advice</a></li>
-          <li><a href="contact.html">Map and contact</a></li>
+          <li><a href="contact.html">Find us</a></li>
           <li><a href="https://wa.me/442088941951">WhatsApp 020 8894 1951</a></li>
         </ul>
       </div>
@@ -469,7 +469,7 @@
   </footer>
   <div class="sticky-cta">
     <a class="btn btn-secondary" href="tel:+442088941951">Call</a>
-    <a class="btn btn-primary" href="book.html">Book</a>
+    <a class="btn btn-primary" href="book.html">Book now</a>
   </div>
   <script src="js/validate.js"></script>
   <script src="js/site.js"></script>

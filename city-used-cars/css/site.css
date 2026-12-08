@@ -440,6 +440,45 @@ textarea[aria-invalid="true"] { border-color: var(--danger); }
 
 .field-error:empty { display: none; }
 
+.book-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.book-steps button {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.4rem;
+  cursor: pointer;
+}
+
+.book-steps button[aria-current="step"] {
+  background: var(--blue);
+  color: #fff;
+  border-color: var(--blue);
+}
+
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.step-actions .btn { width: auto; }
+
+
 .plate {
   display: flex;
   align-items: stretch;
