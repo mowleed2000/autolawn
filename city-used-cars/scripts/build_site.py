@@ -151,7 +151,7 @@ def chrome(active):
         else:
             drawer.append(f'<a href="{href}">{e(label)}</a>')
     drawer.append(f'<a href="{TEL}">Call {PHONE}</a>')
-    drawer.append('<a href="book.html">Request a visit</a>')
+    drawer.append('<a href="book.html">Book now</a>')
     return f'''<a class="skip" href="#main">Skip to content</a>
   <div class="topbar">
     <div class="wrap topbar-inner">
@@ -174,8 +174,8 @@ def chrome(active):
       </a>
       <nav class="desktop-nav" aria-label="Primary">{''.join(desktop)}</nav>
       <div class="header-actions">
-        <a class="header-phone" href="{TEL}"><span>Call the garage</span><strong>{PHONE}</strong></a>
-        <a class="btn btn-primary" href="book.html">Request a visit</a>
+        <a class="header-phone" href="{TEL}"><span>Call us</span><strong>{PHONE}</strong></a>
+        <a class="btn btn-primary" href="book.html">Book now</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><i></i></button>
       </div>
     </div>
@@ -194,7 +194,7 @@ def footer():
         <p>Motor maintenance and repair at 13A Johnsons Way, Park Royal, London NW10 7PF. Company 06170292, incorporated 19 March 2007.</p>
       </div>
       <div>
-        <h2>Visit</h2>
+        <h2>Find us</h2>
         <ul>
           <li>13A Johnsons Way, Park Royal, London NW10 7PF</li>
           <li><a href="{TEL}">{PHONE}</a></li>
@@ -209,9 +209,9 @@ def footer():
         <ul>{links}</ul>
       </div>
       <div>
-        <h2>Customers</h2>
+        <h2>Book</h2>
         <ul>
-          <li><a href="book.html">Request a visit</a></li>
+          <li><a href="book.html">Book now</a></li>
           <li><a href="faq.html">FAQs</a></li>
           <li><a href="blog.html">Advice</a></li>
           <li><a href="{MAP}">Google reviews and map</a></li>
@@ -225,7 +225,7 @@ def footer():
   </footer>
   <div class="sticky-cta">
     <a class="btn btn-secondary" href="{TEL}">Call</a>
-    <a class="btn btn-primary" href="book.html">Book</a>
+    <a class="btn btn-primary" href="book.html">Book now</a>
   </div>'''
 
 
@@ -296,15 +296,15 @@ def page_hero(crumb, eyebrow, title, lede, image, alt, width, height, actions=""
     </div></section>'''
 
 
-def aside(service, text):
-    return f'''<aside class="aside">
-      <p class="eyebrow">Request</p>
-      <h2>Ask for a visit</h2>
+def aside(service, text, cta="Book now"):
+    return f"""<aside class="aside">
+      <p class="eyebrow">Booking</p>
+      <h2>Book now</h2>
       <p>{text}</p>
-      <a class="btn btn-primary" href="{book_href(service)}">Continue to the form</a>
-      <a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a>
-      <p class="fine">Monday to Saturday, 9:00–17:30. Sunday closed. We confirm the time before you need to arrive.</p>
-    </aside>'''
+      <a class="btn btn-primary" href="{book_href(service)}">{e(cta)}</a>
+      <a class="btn btn-secondary" href="{TEL}">Call us</a>
+      <p class="fine">Opening hours: Monday to Saturday, 9:00–17:30. Sunday closed. We confirm the time before you bring the car in.</p>
+    </aside>"""
 
 
 def faq_items(pairs, open_first=False):
@@ -326,11 +326,11 @@ FAQ = [
     ),
     (
         "Does the form book the car in?",
-        f"<p>It sends a request. We phone or email you to agree a time. Call <a href=\"{TEL}\">{PHONE}</a> if you need the car seen today, or if you need 24-hour recovery.</p>",
+        f"<p>Book now asks us to confirm a time by phone or email. Call <a href=\"{TEL}\">{PHONE}</a> if you need the car seen today, or if you need 24-hour recovery.</p>",
     ),
     (
         "How do I book an MOT?",
-        f"<p>Call <a href=\"{TEL}\">{PHONE}</a> to book your MOT, or send a request on this site. An MOT is required once a vehicle is over three years old. You can check the expiry date on <a href=\"{GOV_MOT}\">GOV.UK</a>.</p>",
+        f"<p>Call <a href=\"{TEL}\">{PHONE}</a> to book your MOT, or book online on this site. An MOT is required once a vehicle is over three years old. You can check the expiry date on <a href=\"{GOV_MOT}\">GOV.UK</a>.</p>",
     ),
     (
         "Do you have used cars?",
@@ -342,7 +342,7 @@ FAQ = [
     ),
     (
         "How else can I reach you?",
-        f"<p>Call <a href=\"{TEL}\">{PHONE}</a>, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>, or email <a href=\"mailto:{HOTMAIL}\">{HOTMAIL}</a>. You can also message us on WhatsApp from the booking page.</p>",
+        f"<p>Call <a href=\"{TEL}\">{PHONE}</a>, email <a href=\"mailto:{EMAIL}\">{EMAIL}</a>, or email <a href=\"mailto:{HOTMAIL}\">{HOTMAIL}</a>. You can also WhatsApp us from the booking page.</p>",
     ),
     (
         "Who runs the garage?",
@@ -361,43 +361,72 @@ def field(fid, name, label, control):
     </div>'''
 
 
+
 def booking_form():
     widths = [str(n) for n in range(145, 326, 10)]
     profiles = [str(n) for n in range(25, 86, 5)]
     rims = [str(n) for n in range(13, 23)]
-    return f'''<form data-booking-form action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate>
+    return f"""<form data-booking-form action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate>
+      <ol class="book-steps" aria-label="Booking steps">
+        <li><button type="button" data-step-tab="1" aria-current="step">1. Vehicle</button></li>
+        <li><button type="button" data-step-tab="2">2. Service</button></li>
+        <li><button type="button" data-step-tab="3">3. Details</button></li>
+      </ol>
       <div class="error-summary" data-error-summary hidden tabindex="-1"></div>
-      <div class="form-grid two">
-        {field("bk-service", "service", "Service", f'<select id="bk-service" name="service" required>{options(SERVICES, "Choose a service")}</select>')}
-        <div>
-          <label for="bk-reg">Vehicle registration</label>
-          <div class="plate"><span aria-hidden="true">GB</span>
-            <input id="bk-reg" name="registration" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="err-bk-reg">
+      <div data-step="1">
+        <div class="form-grid">
+          <div>
+            <label for="bk-reg">Enter your reg</label>
+            <div class="plate">
+              <span aria-hidden="true">GB</span>
+              <input id="bk-reg" name="registration" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="AB12 CDE" aria-describedby="err-bk-reg">
+            </div>
+            <p class="field-error" id="err-bk-reg" data-error-for="registration"></p>
           </div>
-          <p class="field-error" id="err-bk-reg" data-error-for="registration"></p>
+          {field("bk-make", "makeModel", "Make and model", '<input id="bk-make" name="makeModel" autocomplete="off" required placeholder="e.g. Ford Focus">')}
         </div>
-        {field("bk-make", "makeModel", "Make and model", '<input id="bk-make" name="makeModel" autocomplete="off" required placeholder="For example, Ford Focus">')}
-        {field("bk-date", "date", "Preferred date", '<input id="bk-date" name="date" type="date" required data-visit-date>')}
-        {field("bk-time", "time", "Preferred time", f'<select id="bk-time" name="time" required>{time_options()}</select>')}
-        {field("bk-name", "name", "Your name", '<input id="bk-name" name="name" autocomplete="name" required>')}
-        {field("bk-phone", "phone", "Phone", '<input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="07… or 020…">')}
-        {field("bk-email", "email", "Email", '<input id="bk-email" name="email" type="email" autocomplete="email" required>')}
+        <div class="step-actions"><button class="btn btn-primary" type="button" data-next>Continue</button></div>
       </div>
-      <fieldset>
-        <legend>Tyre size, if you already know it</legend>
+      <div data-step="2" hidden>
         <div class="form-grid two">
-          {field("bk-width", "width", "Width", f'<select id="bk-width" name="width">{options(widths, "Width")}</select>')}
-          {field("bk-profile", "profile", "Profile", f'<select id="bk-profile" name="profile">{options(profiles, "Profile")}</select>')}
-          {field("bk-rim", "rim", "Rim", f'<select id="bk-rim" name="rim">{options(rims, "Rim")}</select>')}
-          {field("bk-qty", "qty", "How many", f'<select id="bk-qty" name="qty">{options(["1", "2", "3", "4"], "Optional")}</select>')}
+          {field("bk-service", "service", "Service", f'<select id="bk-service" name="service" required>{options(SERVICES, "Choose a service")}</select>')}
+          {field("bk-date", "date", "Date", '<input id="bk-date" name="date" inputmode="numeric" autocomplete="off" required placeholder="DD/MM/YYYY" data-visit-date>')}
+          {field("bk-time", "time", "Time", f'<select id="bk-time" name="time" required>{time_options()}</select>')}
         </div>
-        <p class="fine">Leave this blank if you only have the registration. A size such as 205/55 R16 is width, profile, then R and the rim.</p>
-      </fieldset>
-      {field("bk-notes", "notes", "Notes", '<textarea id="bk-notes" name="notes" maxlength="800" placeholder="What the car is doing, or a vehicle you want to ask about."></textarea>')}
-      <div class="hp"><label for="bk-company">Company website</label><input id="bk-company" name="company" tabindex="-1" autocomplete="off"></div>
-      <button class="btn btn-primary" type="submit">Send request</button>
-      <p class="fine">Sending this asks the garage to contact you. It does not reserve a time.</p>
-    </form>'''
+        <p class="fine">Pick a Monday to Saturday date. We are closed on Sunday.</p>
+        <fieldset>
+          <legend>Tyre size (optional)</legend>
+          <div class="form-grid two">
+            {field("bk-width", "width", "Width", f'<select id="bk-width" name="width">{options(widths, "Width")}</select>')}
+            {field("bk-profile", "profile", "Profile", f'<select id="bk-profile" name="profile">{options(profiles, "Profile")}</select>')}
+            {field("bk-rim", "rim", "Rim", f'<select id="bk-rim" name="rim">{options(rims, "Rim")}</select>')}
+            {field("bk-qty", "qty", "How many", f'<select id="bk-qty" name="qty">{options(["1", "2", "3", "4"], "Optional")}</select>')}
+          </div>
+          <p class="fine">Leave this blank unless you are booking tyres. A size such as 205/55 R16 is width, profile, then R and the rim.</p>
+        </fieldset>
+        <div class="step-actions">
+          <button class="btn btn-secondary" type="button" data-back>Back</button>
+          <button class="btn btn-primary" type="button" data-next>Continue</button>
+        </div>
+      </div>
+      <div data-step="3" hidden>
+        <div class="form-grid two">
+          {field("bk-name", "name", "Full name", '<input id="bk-name" name="name" autocomplete="name" required>')}
+          {field("bk-phone", "phone", "Phone number", '<input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="07… or 020…">')}
+          {field("bk-email", "email", "Email address", '<input id="bk-email" name="email" type="email" autocomplete="email" required>')}
+        </div>
+        {field("bk-notes", "notes", "Anything else we should know?", '<textarea id="bk-notes" name="notes" maxlength="800" placeholder="Warning lights, mileage, or what the car is doing."></textarea>')}
+        <div class="hp">
+          <label for="bk-company">Company website</label>
+          <input id="bk-company" name="company" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" type="button" data-back>Back</button>
+          <button class="btn btn-primary" type="submit">Book now</button>
+        </div>
+        <p class="fine">Book now asks us to contact you. We confirm the time by phone or email before you bring the car in. The form emails {EMAIL}. You can also email {HOTMAIL}. We use these details only to reply about this booking.</p>
+      </div>
+    </form>"""
 
 
 def index_body():
@@ -415,7 +444,7 @@ def index_body():
     for href, src, alt, w, h, title, text in cards:
         card_html.append(f'''<article class="card">{img(src, alt, w, h)}<div>
             <h3>{title}</h3><p>{text}</p>
-            <a href="{href}">Read about {e(title.lower())} <span aria-hidden="true">→</span></a>
+            <a href="{href}">Find out more <span aria-hidden="true">→</span></a>
           </div></article>''')
     return f'''<section class="hero">
       <div class="hero-copy"><div class="hero-copy-inner">
@@ -423,8 +452,8 @@ def index_body():
         <h1>Motor repairs in Park Royal.</h1>
         <p class="lede">City Used Cars Ltd is a repair garage at 13A Johnsons Way, London NW10 7PF. MOT, servicing, tyres and repairs. Open Monday to Saturday, 9:00–17:30.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="book.html">Request a visit</a>
-          <a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a>
+          <a class="btn btn-primary" href="book.html">Book now</a>
+          <a class="btn btn-secondary" href="{TEL}">Call us</a>
         </div>
         <ul class="chips">
           <li>MOT, servicing and tyres</li>
@@ -439,18 +468,18 @@ def index_body():
     </section>
     <div class="wrap">
       <form class="quick-book" action="book.html" method="get">
-        <h2>Start a request</h2>
-        <p class="fine">Choose the job and add the registration. You will add your name and a time on the next page. We confirm by phone or email.</p>
+        <h2>Book online</h2>
+        <p class="fine">Enter your reg, choose a service, then pick a date. You will add your details on the next page. We confirm by phone or email.</p>
         <div class="quick-grid">
-          <label>Service<select name="service">{options(SERVICES, "Choose a service")}</select></label>
           <div>
-            <label for="quick-reg">Registration</label>
+            <label for="quick-reg">Enter your reg</label>
             <div class="plate"><span aria-hidden="true">GB</span>
-              <input id="quick-reg" name="reg" autocapitalize="characters" autocomplete="off" placeholder="AB12 CDE">
+              <input id="quick-reg" name="reg" autocapitalize="characters" autocomplete="off" placeholder="AB12 CDE" required>
             </div>
           </div>
-          <label>Preferred date<input name="date" type="date" data-visit-date></label>
-          <button class="btn btn-primary" type="submit">Continue</button>
+          <label>Service<select name="service" required>{options(SERVICES, "Choose a service")}</select></label>
+          <label>Date<input name="date" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off"></label>
+          <button class="btn btn-primary" type="submit">Book now</button>
         </div>
       </form>
     </div>
@@ -478,7 +507,7 @@ def index_body():
           <li>Wheel alignment was on the same service list</li>
           <li>Availability is confirmed when the garage replies</li>
         </ul>
-        <div class="btn-row" style="margin-top:1rem"><a class="btn btn-light" href="tyres.html">Open the tyre section</a></div>
+        <div class="btn-row" style="margin-top:1rem"><a class="btn btn-light" href="tyres.html">Tyres and alignment</a></div>
       </div>
       <div class="tyre-photos">
         {img("assets/images/tyre-fitting.jpg", "A technician fitting a wheel and tyre", 1200, 800)}
@@ -507,26 +536,26 @@ def index_body():
         <h2>13A Johnsons Way</h2>
         <p>Park Royal, London NW10 7PF.</p>
         {hours_table()}
-        <a class="btn btn-secondary" href="contact.html">Map and contact</a>
+        <a class="btn btn-secondary" href="contact.html">Find us</a>
       </div>
     </div></section>
     <section class="section"><div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">How a request works</p>
-        <h2>Ask, then wait for a reply</h2>
-        <p>There is no automatic diary. The form sends a request. The visit is agreed when the garage confirms it.</p>
+        <p class="eyebrow">How booking works</p>
+        <h2>Book online, then we confirm</h2>
+        <p>Enter your reg, choose a service and a time, then add your details. We confirm the booking by phone or email.</p>
       </div>
       <div class="steps">
-        <article><span>01</span><h3>Name the job</h3><p>Choose MOT, servicing, tyres, repairs, recovery, or ask about a vehicle.</p></article>
-        <article><span>02</span><h3>Add the registration</h3><p>Include the make and model, and a Monday-to-Saturday time between 9:00 and 17:00.</p></article>
-        <article><span>03</span><h3>We receive it</h3><p>The request is emailed to us. You can also send it on WhatsApp or by phone.</p></article>
-        <article><span>04</span><h3>Wait for confirmation</h3><p>Do not set off until we have agreed the time. Call if the matter is urgent.</p></article>
+        <article><span>01</span><h3>Enter your reg</h3><p>Add the registration and the make and model.</p></article>
+        <article><span>02</span><h3>Choose a service and a time</h3><p>MOT, servicing, tyres, repairs or recovery, Monday to Saturday, 9:00–17:00.</p></article>
+        <article><span>03</span><h3>Add your details</h3><p>Your name, phone number and email. You can also WhatsApp us or call.</p></article>
+        <article><span>04</span><h3>We confirm</h3><p>We phone or email to agree the time. Please wait for that reply before you set off. Call us if it is urgent.</p></article>
       </div>
     </div></section>
     <section class="section" style="background:var(--paper)"><div class="wrap">
-      <div class="section-head"><p class="eyebrow">Questions</p><h2>Before you send a request</h2></div>
+      <div class="section-head"><p class="eyebrow">Questions</p><h2>Before you book</h2></div>
       {faq_items(FAQ[:4], open_first=True)}
-      <p style="margin-top:1rem"><a href="faq.html">All questions</a></p>
+      <p style="margin-top:1rem"><a href="faq.html">All FAQs</a></p>
     </div></section>'''
 
 
@@ -539,11 +568,11 @@ def about_body():
         "assets/images/workshop-bay.jpg",
         "A vehicle workshop with lifts",
         1400, 706,
-        f'<div class="btn-row"><a class="btn btn-primary" href="book.html">Request a visit</a><a class="btn btn-secondary" href="contact.html">Contact</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="book.html">Book now</a><a class="btn btn-secondary" href="contact.html">Find us</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>The garage</h2>
       <p>City Used Cars Ltd was established on 19 March 2007. The company number is 06170292. Mohamad Zarroud is the director. We maintain and repair cars at 13A Johnsons Way, Park Royal: MOTs, servicing, tyres, diagnostics and accident repairs, plus 24-hour recovery.</p>
-      <h2>Where to come</h2>
+      <h2>Find us</h2>
       <p>The workshop is at 13A Johnsons Way, Park Royal, London NW10 7PF. We are open Monday to Saturday, 9:00–17:30, and closed on Sunday.</p>
       <h2>Vehicles</h2>
       <p>Ask us about vehicles we have available. Call {PHONE}, or choose “Ask about a vehicle” on the form. We do not publish a stock list or prices here.</p>
@@ -563,7 +592,7 @@ def services_body():
         ("recovery.html", "24-hour recovery", "Fast response, fully insured."),
     ]
     items = "".join(
-        f'<article class="card"><div><h3>{title}</h3><p>{text}</p><a href="{href}">More on {e(title.lower())}</a></div></article>'
+        f'<article class="card"><div><h3>{title}</h3><p>{text}</p><a href="{href}">Find out more</a></div></article>'
         for href, title, text in blocks
     )
     return page_hero(
@@ -586,13 +615,13 @@ def mot_body():
         "assets/images/mot-lift.jpg",
         "A car raised on a scissor lift in a workshop",
         1400, 1052,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("MOT")}">Request an MOT</a><a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("MOT")}">Book an MOT</a><a class="btn btn-secondary" href="{TEL}">Call us</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Call to book your MOT</h2>
       <p>Phone {PHONE}, or send a request for a Monday-to-Saturday time. We will confirm the slot with you before you need to arrive. You can check the expiry date yourself on <a href="{GOV_MOT}">GOV.UK</a>.</p>
       <p>An MOT checks that the vehicle meets the minimum legal standard on the day of the test. It is separate from a service. Many people book both together.</p>
     </div>
-    {aside("MOT", "Add the registration. Say in the notes if you have already checked the expiry date.")}
+    {aside("MOT", "Enter your reg and choose a date. Say in the notes if you have already checked the expiry date.", "Book an MOT")}
     </div></section>'''
 
 
@@ -605,13 +634,13 @@ def servicing_body():
         "assets/images/servicing.jpg",
         "A technician checking oil with the bonnet open",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Servicing")}">Request a service</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Servicing")}">Book a service</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>What to tell us</h2>
       <p>We carry out servicing, oil changes and timing-belt replacement. Give us the registration, the approximate mileage, and when the car was last serviced. Mention a timing belt if you already know one is due.</p>
       <p>We agree the work with you before we start. If you also need an MOT, choose “MOT” as well, or say so in the notes.</p>
     </div>
-    {aside("Servicing", "Mileage and any timing-belt advice you have already been given are useful in the notes.")}
+    {aside("Servicing", "Mileage and any timing-belt advice you have already been given are useful in the notes.", "Book a service")}
     </div></section>'''
 
 
@@ -647,7 +676,7 @@ def tyres_body():
             </div>
             <label>How many<select name="qty">{options(["1", "2", "3", "4"], "Optional")}</select></label>
           </div>
-          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Request a tyre quote</button>
+          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Get a quote</button>
         </form>
         <form id="find-size" role="tabpanel" aria-labelledby="tab-size" action="book.html" method="get" hidden>
           <input type="hidden" name="service" value="Tyres">
@@ -657,7 +686,7 @@ def tyres_body():
             <label>Rim<select name="rim" required>{options(rims, "Rim (inches)")}</select></label>
             <label>How many<select name="qty">{options(["1", "2", "3", "4"], "Optional")}</select></label>
           </div>
-          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Request these tyres</button>
+          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Get a quote</button>
         </form>
       </div>
       <div class="size-key" aria-hidden="true">
@@ -690,7 +719,7 @@ def repairs_body():
         "assets/images/gearbox.jpg",
         "A technician working on a gearbox on a stand",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Repairs")}">Request a repair</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Repairs")}">Book a repair</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>What we repair</h2>
       <ul class="check-list">
@@ -700,7 +729,7 @@ def repairs_body():
         <li>Exhausts</li>
         <li>Timing belts</li>
       </ul>
-      <p>Describe the symptom: a pull, a slipping clutch, a blowing exhaust, a noise, or a belt that is due. Say whether the car can still be driven. If it cannot, call {PHONE}.</p>
+      <p>Describe the symptom: a pull, a slipping clutch, a blowing exhaust, a noise, or a belt that is due. Say whether the car can still be driven. If the car is not safe to drive, call us.</p>
       <p>The form lets you choose brakes, clutch, gearbox, exhaust or timing belt if you already know which one you need.</p>
     </div>
     <div>
@@ -720,7 +749,7 @@ def accident_body():
         "assets/images/bodywork.jpg",
         "A technician working beneath a raised car with damaged front bodywork",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Accident repairs")}">Request an estimate</a><a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Accident repairs")}">Get a quote</a><a class="btn btn-secondary" href="{TEL}">Call us</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Bodywork we take on</h2>
       <ul class="check-list">
@@ -732,7 +761,7 @@ def accident_body():
       </ul>
       <p>Tell us which panels are damaged and we will agree the work with you. Bring the car to Johnsons Way in opening hours, or describe it on the form. Call {PHONE} if you want to talk it through first.</p>
     </div>
-    {aside("Accident repairs", "Describe the panels in the notes. The estimate is agreed with you, not taken from this website.")}
+    {aside("Accident repairs", "Describe the panels in the notes. The quote is agreed with you when we see the car.", "Get a quote")}
     </div></section>'''
 
 
@@ -745,7 +774,7 @@ def diagnostics_body():
         "assets/images/electrics.jpg",
         "A car fuse box with a relay being held beside it",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Diagnostics")}">Request a check</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Diagnostics")}">Book now</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Book a check</h2>
       <p>We carry out vehicle diagnostics and computer checks, and we look after air conditioning, batteries and oils. If a warning lamp is on, tell us which one and whether the car still drives normally.</p>
@@ -768,13 +797,13 @@ def recovery_body():
         "assets/images/workshop-bay.jpg",
         "A workshop with vehicle lifts and service ramps",
         1400, 706,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{TEL}">Call {PHONE}</a><a class="btn btn-secondary" href="{book_href("Recovery")}">Send a request as well</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{TEL}">Call {PHONE}</a><a class="btn btn-secondary" href="{book_href("Recovery")}">Book a recovery</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Call if the car is stuck</h2>
       <p>Our recovery service is 24 hours, with a fast response, and it is fully insured. Call {PHONE}. Tell us where the car is and what has happened.</p>
       <p>If you are at the roadside, phone rather than waiting on the form. You can still send a request so we have the registration and the location in writing.</p>
     </div>
-    {aside("Recovery", "Put the location and what happened in the notes, and call as well if you need someone now.")}
+    {aside("Recovery", "Put the location and what happened in the notes, and call us if you need someone now.", "Book a recovery")}
     </div></section>'''
 
 
@@ -789,7 +818,7 @@ def faq_body():
         1400, 1052,
     ) + f'''<section class="section"><div class="wrap" style="max-width:48rem">
       {faq_items(FAQ, open_first=True)}
-      <p style="margin-top:1.5rem"><a class="btn btn-primary" href="book.html">Request a visit</a></p>
+      <p style="margin-top:1.5rem"><a class="btn btn-primary" href="book.html">Book now</a></p>
     </div></section>'''
 
 
@@ -835,15 +864,15 @@ def contact_body():
         1400, 706,
     ) + f'''<section class="section"><div class="wrap visit-grid">
       <div class="prose">
-        <h2>Telephone</h2>
+        <h2>Call us</h2>
         <p><a href="{TEL}">{PHONE}</a></p>
         <h2>Email</h2>
         <p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="mailto:{HOTMAIL}">{HOTMAIL}</a></p>
-        <h2>Hours</h2>
+        <h2>Opening hours</h2>
         {hours_table()}
         <p>Monday to Saturday, 9:00–17:30. Sunday closed.</p>
-        <a class="btn btn-primary" href="book.html">Request a visit</a>
-        <h2>Map</h2>
+        <a class="btn btn-primary" href="book.html">Book now</a>
+        <h2>Find us</h2>
         <p><a href="{MAP}">Open Google for directions and reviews</a>.</p>
         <p><a href="{FB}">The Facebook page listed for the business</a></p>
       </div>
@@ -853,10 +882,10 @@ def contact_body():
 
 def book_body():
     return f'''<section class="page-hero"><div class="wrap">
-      {crumbs([("book.html", "Request")])}
-      <p class="eyebrow">Not a confirmed booking</p>
-      <h1>Request MOT, servicing, tyres or repairs</h1>
-      <p class="lede">Send the details and wait for the garage to agree a time. Preferred times run from 9:00 to 17:00, Monday to Saturday. The garage’s published close is 17:30.</p>
+      {crumbs([("book.html", "Book")])}
+      <p class="eyebrow">Book online</p>
+      <h1>Book an MOT, service or repair</h1>
+      <p class="lede">Enter your reg, choose a service and a time, then add your details. We confirm by phone or email. Times run from 9:00 to 17:00, Monday to Saturday. The garage closes at 17:30.</p>
     </div></section>
     <section class="section"><div class="wrap split">
       <div class="booking-shell">
@@ -866,8 +895,8 @@ def book_body():
       </div>
       <div class="prose">
         <div class="note">
-          <h2>What happens when you send it</h2>
-          <p>We check the details, then email the request to the garage. You can also send the same message on WhatsApp or from your own email, or call {PHONE}. We will confirm a time with you. Please do not bring the car until we have agreed it.</p>
+          <h2>What happens next</h2>
+          <p>We check the details, then email the booking to {EMAIL} through FormSubmit. You can also email {HOTMAIL}, WhatsApp us, or call {PHONE}. We confirm the time before you bring the car in. The first time {EMAIL} is used, FormSubmit sends a one-time activation email. Until that link is opened, use WhatsApp, {HOTMAIL}, or call us.</p>
         </div>
         <h2>Recovery and same-day work</h2>
         <p>For 24-hour recovery, call {PHONE}. Fast response, fully insured.</p>
@@ -889,7 +918,7 @@ PAGES = [
     ("faq.html", "FAQs | City Used Cars Ltd", "Hours, MOT, used cars and email for City Used Cars Ltd at 13A Johnsons Way, Park Royal.", "faq", faq_body),
     ("blog.html", "Advice | City Used Cars Ltd", "MOT booking, tyre sizes and 24-hour recovery from City Used Cars in Park Royal.", "blog", blog_body),
     ("contact.html", "Contact City Used Cars | 13A Johnsons Way, NW10 7PF", "Call City Used Cars on 020 8965 1190. 13A Johnsons Way, Park Royal, London NW10 7PF. Mon–Sat 9:00–17:30.", "contact", contact_body),
-    ("book.html", "Request a visit | City Used Cars Ltd", "Request an MOT, service, tyres or repair at City Used Cars. The form does not confirm the appointment.", "book", book_body),
+    ("book.html", "Book an MOT, service or repair | City Used Cars Ltd", "Book an MOT, service, tyres or repair at City Used Cars. We confirm the time by phone or email. The form does not reserve the slot until we confirm.", "book", book_body),
 ]
 
 

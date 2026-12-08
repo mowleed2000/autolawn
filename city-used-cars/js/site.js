@@ -133,7 +133,88 @@ function readParams() {
   return new URLSearchParams(window.location.search);
 }
 
+
+var STEP_FIELDS = [
+  ["registration", "makeModel"],
+  ["service", "date", "time", "width", "profile", "rim", "qty"],
+  ["name", "phone", "email", "notes"]
+];
+
+function setupSteps(form) {
+  var panels = Array.prototype.slice.call(form.querySelectorAll("[data-step]"));
+  if (!panels.length) return;
+
+  function show(next) {
+    panels.forEach(function (panel, i) {
+      panel.hidden = i !== next;
+    });
+    form.querySelectorAll("[data-step-tab]").forEach(function (tab, i) {
+      if (i === next) tab.setAttribute("aria-current", "step");
+      else tab.removeAttribute("aria-current");
+    });
+    form._stepIndex = next;
+  }
+
+  form.showBookingStep = show;
+  form._stepIndex = 0;
+
+  form.addEventListener("click", function (event) {
+    var nextBtn = event.target.closest("[data-next]");
+    var backBtn = event.target.closest("[data-back]");
+    var tab = event.target.closest("[data-step-tab]");
+    if (!nextBtn && !backBtn && !tab) return;
+    event.preventDefault();
+    var index = form._stepIndex || 0;
+    if (backBtn) {
+      clearErrors(form);
+      show(Math.max(index - 1, 0));
+      return;
+    }
+    if (nextBtn) {
+      if (stepOk(form, index)) show(Math.min(index + 1, panels.length - 1));
+      return;
+    }
+    var target = Number(tab.getAttribute("data-step-tab")) - 1;
+    if (target === index) return;
+    if (target < index) {
+      clearErrors(form);
+      show(target);
+    } else if (stepOk(form, index)) {
+      show(target);
+    }
+  });
+}
+
+function stepOk(form, index) {
+  clearErrors(form);
+  var result = form._bookingApi.validateBooking(readForm(form), new Date());
+  var relevant = {};
+  (STEP_FIELDS[index] || []).forEach(function (name) {
+    if (result.errors[name]) relevant[name] = result.errors[name];
+  });
+  if (Object.keys(relevant).length) {
+    showErrors(form, form.querySelector("[data-error-summary]"), relevant);
+    return false;
+  }
+  return true;
+}
+
+function revealErrorStep(form, errors) {
+  if (!form.showBookingStep) return;
+  var names = Object.keys(errors);
+  for (var i = 0; i < STEP_FIELDS.length; i += 1) {
+    for (var j = 0; j < names.length; j += 1) {
+      if (STEP_FIELDS[i].indexOf(names[j]) !== -1) {
+        form.showBookingStep(i);
+        return;
+      }
+    }
+  }
+}
+
 function setupBookingForm(form, api) {
+  form._bookingApi = api;
+  setupSteps(form);
   var params = readParams();
   ["service", "date"].forEach(function (key) {
     var field = form.elements[key];
@@ -156,6 +237,7 @@ function setupBookingForm(form, api) {
     clearErrors(form);
     var result = api.validateBooking(readForm(form), new Date());
     if (!result.ok) {
+      revealErrorStep(form, result.errors);
       showErrors(form, summary, result.errors);
       return;
     }
@@ -239,7 +321,7 @@ function escapeHtml(value) {
 
 function fakeSuccess() {
   return {
-    title: "Request noted",
+    title: "Nothing sent",
     body: "If you were testing the form, nothing has been sent.",
     mailto: "",
     whatsapp: ""
@@ -251,7 +333,7 @@ async function sendBooking(form, status, value, api) {
   var original = button ? button.textContent : "";
   if (button) {
     button.disabled = true;
-    button.textContent = "Sending request…";
+    button.textContent = "Please wait…";
   }
 
   var body = api.messageBody(value);
@@ -317,7 +399,7 @@ async function sendBooking(form, status, value, api) {
   var mailto = "mailto:info@cityusedcars.co.uk?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   var hotmail = "mailto:cityusedcarsltd@hotmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   var whatsapp = "https://wa.me/442089651190?text=" + encodeURIComponent(body);
-  var title = delivered ? "Request sent" : "Request ready to send";
+  var title = delivered ? "Booking request sent" : "We could not email this yet";
   var copy = delivered
     ? "Your request has been emailed to us. We will phone or email you to agree a time. Please do not bring the vehicle in until we have confirmed. You can also send the same details on WhatsApp or from your email app."
     : "Use WhatsApp or your email app to send the request — the message is already written — or call us. We will confirm a time before you need to bring the vehicle in.";
@@ -338,10 +420,10 @@ function showStatus(form, status, state) {
   var actions = "";
   if (state.whatsapp) {
       actions = "<div class='btn-row'>" +
-      "<a class='btn btn-primary' target='_blank' rel='noopener noreferrer' href='" + escapeHtml(state.whatsapp) + "'>Send on WhatsApp</a>" +
+      "<a class='btn btn-primary' target='_blank' rel='noopener noreferrer' href='" + escapeHtml(state.whatsapp) + "'>WhatsApp us</a>" +
       "<a class='btn btn-secondary' href='" + escapeHtml(state.mailto) + "'>Email us</a>" +
-      (state.hotmail ? "<a class='btn btn-secondary' href='" + escapeHtml(state.hotmail) + "'>Alternate email</a>" : "") +
-      "<a class='btn btn-secondary' href='tel:+442089651190'>Call 020 8965 1190</a>" +
+      (state.hotmail ? "<a class='btn btn-secondary' href='" + escapeHtml(state.hotmail) + "'>Email cityusedcarsltd@hotmail.com</a>" : "") +
+      "<a class='btn btn-secondary' href='tel:+442089651190'>Call us</a>" +
       "</div>";
   }
   status.hidden = false;

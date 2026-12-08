@@ -192,7 +192,7 @@ def chrome(active):
         else:
             drawer_links.append(f'<a href="{href}">{e(label)}</a>')
     drawer_links.append(f'<a href="{TEL}">Call {PHONE}</a>')
-    drawer_links.append(f'<a href="book.html">Book a visit</a>')
+    drawer_links.append(f'<a href="book.html">Book now</a>')
 
     return f'''<a class="skip" href="#main">Skip to content</a>
   <div class="topbar">
@@ -220,10 +220,10 @@ def chrome(active):
       </nav>
       <div class="header-actions">
         <a class="header-phone" href="{TEL}">
-          <span>Call the garage</span>
+          <span>Call us</span>
           <strong>{PHONE}</strong>
         </a>
-        <a class="btn btn-primary" href="book.html">Book a visit</a>
+        <a class="btn btn-primary" href="book.html">Book now</a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><i></i></button>
       </div>
     </div>
@@ -244,7 +244,7 @@ def footer():
         <p>Family-run MOT station and repair garage at 644 Hanworth Road, Hounslow. DVSA testing station 18611. Rated 4.4 from 213+ Google reviews.</p>
       </div>
       <div>
-        <h2>Visit</h2>
+        <h2>Find us</h2>
         <ul>
           <li>644 Hanworth Rd, Hounslow TW4 5NP</li>
           <li><a href="{TEL}">{PHONE}</a></li>
@@ -259,12 +259,12 @@ def footer():
         <ul>{service_items}</ul>
       </div>
       <div>
-        <h2>Customers</h2>
+        <h2>Book</h2>
         <ul>
-          <li><a href="book.html">Request a booking</a></li>
+          <li><a href="book.html">Book now</a></li>
           <li><a href="faq.html">FAQs</a></li>
           <li><a href="blog.html">Workshop advice</a></li>
-          <li><a href="contact.html">Map and contact</a></li>
+          <li><a href="contact.html">Find us</a></li>
           <li><a href="{WA}">WhatsApp {PHONE}</a></li>
         </ul>
       </div>
@@ -276,7 +276,7 @@ def footer():
   </footer>
   <div class="sticky-cta">
     <a class="btn btn-secondary" href="{TEL}">Call</a>
-    <a class="btn btn-primary" href="book.html">Book</a>
+    <a class="btn btn-primary" href="book.html">Book now</a>
   </div>'''
 
 
@@ -352,15 +352,15 @@ def page_hero(crumb_html, eyebrow, title, lede, image, alt, width, height, actio
   </section>'''
 
 
-def aside(service, text):
-    return f'''<aside class="aside">
+def aside(service, text, cta="Book now"):
+    return f"""<aside class="aside">
       <p class="eyebrow">Booking</p>
-      <h2>Request this visit</h2>
+      <h2>Book now</h2>
       <p>{text}</p>
-      <a class="btn btn-primary" href="{book_href(service)}">Continue to the form</a>
-      <a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a>
-      <p class="fine">Open Monday to Saturday, 09:00–18:00. A form request is not a confirmed time until we reply.</p>
-    </aside>'''
+      <a class="btn btn-primary" href="{book_href(service)}">{e(cta)}</a>
+      <a class="btn btn-secondary" href="{TEL}">Call us</a>
+      <p class="fine">Opening hours: Monday to Saturday, 09:00–18:00. Sunday closed. We confirm the time before you bring the car in.</p>
+    </aside>"""
 
 
 def reviews_html():
@@ -452,43 +452,67 @@ def booking_form():
     widths = [str(n) for n in range(145, 326, 10)]
     profiles = [str(n) for n in range(25, 86, 5)]
     rims = [str(n) for n in range(13, 23)]
-    return f'''<form data-booking-form action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate>
+    return f"""<form data-booking-form action="mailto:{EMAIL}" method="post" enctype="text/plain" novalidate>
+      <ol class="book-steps" aria-label="Booking steps">
+        <li><button type="button" data-step-tab="1" aria-current="step">1. Vehicle</button></li>
+        <li><button type="button" data-step-tab="2">2. Service</button></li>
+        <li><button type="button" data-step-tab="3">3. Details</button></li>
+      </ol>
       <div class="error-summary" data-error-summary hidden tabindex="-1"></div>
-      <div class="form-grid two">
-        {field("bk-service", "service", "Service", f'<select id="bk-service" name="service" required>{service_options()}</select>')}
-        <div>
-          <label for="bk-reg">Vehicle registration</label>
-          <div class="plate">
-            <span aria-hidden="true">GB</span>
-            <input id="bk-reg" name="registration" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="err-bk-reg">
+      <div data-step="1">
+        <div class="form-grid">
+          <div>
+            <label for="bk-reg">Enter your reg</label>
+            <div class="plate">
+              <span aria-hidden="true">GB</span>
+              <input id="bk-reg" name="registration" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="AB12 CDE" aria-describedby="err-bk-reg">
+            </div>
+            <p class="field-error" id="err-bk-reg" data-error-for="registration"></p>
           </div>
-          <p class="field-error" id="err-bk-reg" data-error-for="registration"></p>
+          {field("bk-make", "makeModel", "Make and model", '<input id="bk-make" name="makeModel" autocomplete="off" required placeholder="e.g. Ford Focus">')}
         </div>
-        {field("bk-make", "makeModel", "Make and model", '<input id="bk-make" name="makeModel" autocomplete="off" required placeholder="For example, Ford Focus">')}
-        {field("bk-date", "date", "Preferred date", '<input id="bk-date" name="date" type="date" required data-visit-date>')}
-        {field("bk-time", "time", "Preferred time", f'<select id="bk-time" name="time" required>{time_options()}</select>')}
-        {field("bk-name", "name", "Your name", '<input id="bk-name" name="name" autocomplete="name" required>')}
-        {field("bk-phone", "phone", "Phone", '<input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="07… or 020…">')}
-        {field("bk-email", "email", "Email", '<input id="bk-email" name="email" type="email" autocomplete="email" required>')}
+        <div class="step-actions"><button class="btn btn-primary" type="button" data-next>Continue</button></div>
       </div>
-      <fieldset>
-        <legend>Tyre size, if you already know it</legend>
+      <div data-step="2" hidden>
         <div class="form-grid two">
-          {field("bk-width", "width", "Width", f'<select id="bk-width" name="width">{options(widths, "Width")}</select>')}
-          {field("bk-profile", "profile", "Profile", f'<select id="bk-profile" name="profile">{options(profiles, "Profile")}</select>')}
-          {field("bk-rim", "rim", "Rim", f'<select id="bk-rim" name="rim">{options(rims, "Rim")}</select>')}
-          {field("bk-qty", "qty", "How many", f'<select id="bk-qty" name="qty">{options(["1", "2", "3", "4"], "Optional")}</select>')}
+          {field("bk-service", "service", "Service", f'<select id="bk-service" name="service" required>{service_options()}</select>')}
+          {field("bk-date", "date", "Date", '<input id="bk-date" name="date" inputmode="numeric" autocomplete="off" required placeholder="DD/MM/YYYY" data-visit-date>')}
+          {field("bk-time", "time", "Time", f'<select id="bk-time" name="time" required>{time_options()}</select>')}
         </div>
-        <p class="fine">Leave this blank if you only have the registration. Read the size on the sidewall as width / profile, then R and the rim, for example 205/55 R16.</p>
-      </fieldset>
-      {field("bk-notes", "notes", "Notes", '<textarea id="bk-notes" name="notes" maxlength="800" placeholder="Warning lights, tyre size, or what the car is doing."></textarea>')}
-      <div class="hp">
-        <label for="bk-company">Company website</label>
-        <input id="bk-company" name="company" tabindex="-1" autocomplete="off">
+        <p class="fine">Pick a Monday to Saturday date. We are closed on Sunday.</p>
+        <fieldset>
+          <legend>Tyre size (optional)</legend>
+          <div class="form-grid two">
+            {field("bk-width", "width", "Width", f'<select id="bk-width" name="width">{options(widths, "Width")}</select>')}
+            {field("bk-profile", "profile", "Profile", f'<select id="bk-profile" name="profile">{options(profiles, "Profile")}</select>')}
+            {field("bk-rim", "rim", "Rim", f'<select id="bk-rim" name="rim">{options(rims, "Rim")}</select>')}
+            {field("bk-qty", "qty", "How many", f'<select id="bk-qty" name="qty">{options(["1", "2", "3", "4"], "Optional")}</select>')}
+          </div>
+          <p class="fine">Leave this blank unless you are booking tyres. A size such as 205/55 R16 is width, profile, then R and the rim.</p>
+        </fieldset>
+        <div class="step-actions">
+          <button class="btn btn-secondary" type="button" data-back>Back</button>
+          <button class="btn btn-primary" type="button" data-next>Continue</button>
+        </div>
       </div>
-      <button class="btn btn-primary" type="submit">Send booking request</button>
-      <p class="fine">By sending this you ask us to contact you about the visit. We use the details only to reply about this booking.</p>
-    </form>'''
+      <div data-step="3" hidden>
+        <div class="form-grid two">
+          {field("bk-name", "name", "Full name", '<input id="bk-name" name="name" autocomplete="name" required>')}
+          {field("bk-phone", "phone", "Phone number", '<input id="bk-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="07… or 020…">')}
+          {field("bk-email", "email", "Email address", '<input id="bk-email" name="email" type="email" autocomplete="email" required>')}
+        </div>
+        {field("bk-notes", "notes", "Anything else we should know?", '<textarea id="bk-notes" name="notes" maxlength="800" placeholder="Warning lights, mileage, or what the car is doing."></textarea>')}
+        <div class="hp">
+          <label for="bk-company">Company website</label>
+          <input id="bk-company" name="company" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="step-actions">
+          <button class="btn btn-secondary" type="button" data-back>Back</button>
+          <button class="btn btn-primary" type="submit">Book now</button>
+        </div>
+        <p class="fine">Book now asks us to contact you. We confirm the time by phone or email before you bring the car in. We use these details only to reply about this booking.</p>
+      </div>
+    </form>"""
 
 
 def index_body():
@@ -508,13 +532,13 @@ def index_body():
           <div>
             <h3>{title}</h3>
             <p>{text}</p>
-            <a href="{href}">Read about {title.lower()} <span aria-hidden="true">→</span></a>
+            <a href="{href}">Find out more <span aria-hidden="true">→</span></a>
           </div>
         </article>'''
         )
     actions = f'''<div class="btn-row">
-          <a class="btn btn-primary" href="book.html">Book a visit</a>
-          <a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a>
+          <a class="btn btn-primary" href="book.html">Book now</a>
+          <a class="btn btn-secondary" href="{TEL}">Call us</a>
         </div>'''
     return f'''<section class="hero">
       <div class="hero-copy">
@@ -538,23 +562,23 @@ def index_body():
     </section>
     <div class="wrap">
       <form class="quick-book" action="book.html" method="get">
-        <h2>Start a booking</h2>
-        <p class="fine">Tell us the job and the registration. You will add your name and a time on the next page. We then confirm by phone or email.</p>
+        <h2>Book online</h2>
+        <p class="fine">Enter your reg, choose a service, then pick a date. You will add your details on the next page. We confirm by phone or email.</p>
         <div class="quick-grid">
-          <label>Service
-            <select name="service">{service_options()}</select>
-          </label>
           <div>
-            <label for="quick-reg">Registration</label>
+            <label for="quick-reg">Enter your reg</label>
             <div class="plate">
               <span aria-hidden="true">GB</span>
-              <input id="quick-reg" name="reg" autocapitalize="characters" autocomplete="off" placeholder="AB12 CDE">
+              <input id="quick-reg" name="reg" autocapitalize="characters" autocomplete="off" placeholder="AB12 CDE" required>
             </div>
           </div>
-          <label>Preferred date
-            <input name="date" type="date" data-visit-date>
+          <label>Service
+            <select name="service" required>{service_options()}</select>
           </label>
-          <button class="btn btn-primary" type="submit">Continue</button>
+          <label>Date
+            <input name="date" inputmode="numeric" placeholder="DD/MM/YYYY" autocomplete="off">
+          </label>
+          <button class="btn btn-primary" type="submit">Book now</button>
         </div>
       </form>
     </div>
@@ -590,7 +614,7 @@ def index_body():
             <li>Computerised wheel alignment while the car is here</li>
           </ul>
           <div class="btn-row" style="margin-top:1rem">
-            <a class="btn btn-light" href="tyres.html">Open the tyre section</a>
+            <a class="btn btn-light" href="tyres.html">Tyres and alignment</a>
           </div>
         </div>
         <div class="tyre-photos">
@@ -629,15 +653,15 @@ def index_body():
     <section class="section">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">How a visit works</p>
-          <h2>Request, confirm, then bring the car</h2>
-          <p>There is no automatic diary on this website. The form is how you ask for a time. We confirm it with you.</p>
+          <p class="eyebrow">How booking works</p>
+          <h2>Book online, then we confirm</h2>
+          <p>Enter your reg, choose a service and a time, then add your details. We confirm the booking by phone or email.</p>
         </div>
         <div class="steps">
-          <article><span>01</span><h3>Tell us the job</h3><p>Choose MOT, servicing, tyres or repairs, and add the registration, make and model.</p></article>
-          <article><span>02</span><h3>Pick a time that suits</h3><p>Choose a Monday-to-Saturday date and a time between 09:00 and 17:30.</p></article>
-          <article><span>03</span><h3>We confirm</h3><p>We phone or email to say whether that slot is free. Please wait for that reply before you set off.</p></article>
-          <article><span>04</span><h3>We agree the work</h3><p>At the garage we inspect the car and agree anything extra before tools come out. You leave with the paperwork for the job.</p></article>
+          <article><span>01</span><h3>Enter your reg</h3><p>Add the registration and the make and model.</p></article>
+          <article><span>02</span><h3>Choose a service and a time</h3><p>MOT, servicing, tyres or repairs, on a Monday to Saturday between 09:00 and 17:30.</p></article>
+          <article><span>03</span><h3>Add your details</h3><p>Your name, phone number and email address, so we can confirm.</p></article>
+          <article><span>04</span><h3>We confirm</h3><p>We phone or email to agree the time. Please wait for that reply before you set off. At the garage we agree any extra work before we start.</p></article>
         </div>
       </div>
     </section>
@@ -655,7 +679,7 @@ def index_body():
             <h2>644 Hanworth Road</h2>
             <p>Hounslow, TW4 5NP. Forecourt drop-off in front of the workshop.</p>
             <table class="hours" data-hours>
-              <caption class="fine">Opening hours. Today is highlighted when you view this page.</caption>
+              <caption class="fine">Opening hours. Today is highlighted.</caption>
               <tbody>
                 <tr data-day="1"><th scope="row">Monday</th><td>09:00–18:00</td></tr>
                 <tr data-day="2"><th scope="row">Tuesday</th><td>09:00–18:00</td></tr>
@@ -682,7 +706,7 @@ def about_body():
         "assets/images/workshop-exterior.webp",
         "Woodlawn Auto Centre shopfront on Hanworth Road",
         870, 934,
-        f'<div class="btn-row"><a class="btn btn-primary" href="book.html">Book a visit</a><a class="btn btn-secondary" href="contact.html">How to find us</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="book.html">Book now</a><a class="btn btn-secondary" href="contact.html">Find us</a></div>',
     ) + f'''<section class="section">
       <div class="wrap split">
         <div class="prose">
@@ -721,7 +745,7 @@ def services_body():
     ]
     items = []
     for href, title, text in blocks:
-        items.append(f'''<article class="card"><div><h3>{title}</h3><p>{text}</p><a href="{href}">More on {title.lower()}</a></div></article>''')
+        items.append(f'''<article class="card"><div><h3>{title}</h3><p>{text}</p><a href="{href}">Find out more</a></div></article>''')
     return page_hero(
         crumbs([("services.html", "Services")]),
         "All under one roof",
@@ -742,7 +766,7 @@ def mot_body():
         "assets/images/mot-lift.jpg",
         "A car raised on a scissor lift in a workshop",
         1400, 1052,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("MOT")}">Request an MOT</a><a class="btn btn-secondary" href="{TEL}">Call {PHONE}</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("MOT")}">Book an MOT</a><a class="btn btn-secondary" href="{TEL}">Call us</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>What the test covers</h2>
       <p>An MOT checks that a vehicle meets the minimum legal standard to be used on the road that day. It is not a service, and a pass does not promise the car will stay fault-free for the year ahead. Woodlawn is authorised as testing station 18611.</p>
@@ -769,7 +793,7 @@ def mot_body():
       <p>You can present the car up to one calendar month minus a day before the certificate expires and keep the same anniversary. Bring the locking wheel-nut key if you have one. You do not need the V5C for the test.</p>
       <p>Same-day tests depend on the diary. Call us if the certificate runs out today and we will tell you honestly whether there is room.</p>
     </div>
-    {aside("MOT", "Add the registration and a preferred time. We confirm the MOT slot before you need to arrive.")}
+    {aside("MOT", "Enter your reg and choose a date. We confirm the MOT before you need to arrive.", "Book an MOT")}
     </div></section>'''
 
 
@@ -782,7 +806,7 @@ def servicing_body():
         "assets/images/servicing.jpg",
         "A technician checking the engine oil with the dipstick",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Servicing")}">Request a service</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Servicing")}">Book a service</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Which service to ask for</h2>
       <p>Manufacturers set the intervals, often every year or every 10,000 to 20,000 miles, whichever comes first. If you are not sure, tell us the registration, the approximate mileage and when it was last serviced. We will suggest a level and explain why.</p>
@@ -797,7 +821,7 @@ def servicing_body():
       <p>An MOT and a service are different jobs. Many people book them together so the car is off the road once. Choose “MOT and service” on the form if that is what you want.</p>
       <p>M Ali, a Google reviewer, has used the garage for MOT and basic servicing on a VW Golf and described the work as honest. That is the standard we are aiming at: do what is due, and do not invent the rest.</p>
     </div>
-    {aside("Servicing", "Tell us the mileage in the notes if you know it. We will confirm which service suits the car.")}
+    {aside("Servicing", "Tell us the mileage in the notes if you know it. We will confirm which service suits the car.", "Book a service")}
     </div></section>
     <section class="section" style="background:var(--paper)"><div class="wrap split">
       {img("assets/images/engine-bay.jpg", "An open engine bay in a workshop setting", 857, 1200)}
@@ -842,7 +866,7 @@ def tyres_body():
               <select name="qty">{options(["1", "2", "3", "4"], "Optional")}</select>
             </label>
           </div>
-          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Request a tyre quote</button>
+          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Get a quote</button>
           <p class="fine">We match the registration to the right size when we speak to you. Add the make in the notes on the next page if you have a preference.</p>
         </form>
         <form id="find-size" role="tabpanel" aria-labelledby="tab-size" action="book.html" method="get" hidden>
@@ -861,7 +885,7 @@ def tyres_body():
               <select name="qty">{options(["1", "2", "3", "4"], "Optional")}</select>
             </label>
           </div>
-          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Request these tyres</button>
+          <button class="btn btn-primary" type="submit" style="margin-top:0.8rem">Get a quote</button>
         </form>
       </div>
       <div class="size-key" aria-hidden="true">
@@ -905,18 +929,18 @@ def accident_body():
         "assets/images/bodywork.jpg",
         "A technician working beneath a raised car with damaged front bodywork",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Bodywork and spraying")}">Request an estimate</a><a class="btn btn-secondary" href="{WA}">WhatsApp photographs</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Bodywork and spraying")}">Get a quote</a><a class="btn btn-secondary" href="{WA}">WhatsApp us</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>What we can look at</h2>
       <p>The fascia lists bodywork and spraying alongside the mechanical work. That covers minor scuffs, parking dents, panel replacement and paint. Larger structural accident damage is a different job: we will tell you if it is beyond what we should take on, rather than stretching a repair that the car does not want.</p>
       <h3>Asking for an estimate</h3>
-      <p>Drive in during opening hours, or send clear photographs on WhatsApp to {PHONE}. Include the registration and a note of what happened. An estimate from photographs is a guide. We confirm it when we see the car, because filler, clips and colour matching are easier to judge in the metal.</p>
+      <p>Come in during opening hours, or WhatsApp us clear photographs to {PHONE}. Include the registration and a note of what happened. An estimate from photographs is a guide. We confirm it when we see the car, because filler, clips and colour matching are easier to judge in the metal.</p>
       <p>We do not advertise an insurance-approved repair network, and we will not invent a courtesy-car promise. If you are going through an insurer, ask them whether they will accept an independent estimate. We can still talk you through the damage.</p>
       <h3>Paint</h3>
       <p>Colour matching depends on the age of the paint and the panel. We aim for a finish that sits with the rest of the car. If a blend onto the next panel would be the honest way to do it, we say that before you commit.</p>
       <p>Bahram Rasti’s Google review describes the repair work as quick, professional and reasonably priced. Estimates are still individual. There is no fixed price list on this site.</p>
     </div>
-    {aside("Bodywork and spraying", "Describe the damage in the notes, or say that photographs are on the way by WhatsApp.")}
+    {aside("Bodywork and spraying", "Describe the damage in the notes, or say that photographs are on the way by WhatsApp.", "Get a quote")}
     </div></section>'''
 
 
@@ -929,7 +953,7 @@ def clutch_body():
         "assets/images/gearbox.jpg",
         "A technician working on a car gearbox on a stand",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Clutch and gearbox")}">Request a clutch check</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Clutch and gearbox")}">Book now</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Signs that want a look</h2>
       <ul class="check-list">
@@ -944,7 +968,7 @@ def clutch_body():
       <p>Book the car in and describe the symptom in the notes: when it happens, and whether it is worse when hot. We road-test where it is safe, or reproduce the fault in the workshop. If the clutch needs replacing we explain the parts — cover, plate, release bearing, and the flywheel if it is due — and we wait for your go-ahead.</p>
       <p>Gearbox work is quoted the same way. A noise is not automatically a full rebuild. Sometimes it is an oil leak or a mount. You get the simpler explanation first when that is the true one.</p>
     </div>
-    {aside("Clutch and gearbox", "Tell us the symptom and whether the car is still drivable. If it is not, call us before you try to drive it in.")}
+    {aside("Clutch and gearbox", "Tell us the symptom and whether the car is still drivable. If it is not, call us. Do not drive the car in if it is not safe.")}
     </div></section>'''
 
 
@@ -957,7 +981,7 @@ def engine_body():
         "assets/images/electrics.jpg",
         "A technician holding a relay beside a car fuse box",
         1400, 933,
-        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Brakes and diagnostics")}">Request a check</a></div>',
+        f'<div class="btn-row"><a class="btn btn-primary" href="{book_href("Brakes and diagnostics")}">Book now</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>Warning lights</h2>
       <p>A red lamp, or a brake pedal that goes long, is a reason to stop driving and call. An amber engine lamp is usually a reason to book a check without treating it as a puzzle to clear at home. We read the stored fault codes and then test the parts those codes point at. A code is a clue. Replacing a sensor because a code mentioned it, without a check, is how money gets wasted.</p>
@@ -986,7 +1010,7 @@ def faq_body():
         "Workshop interior with vehicle lifts and service ramps",
         1400, 706,
     ) + f'''<section class="section"><div class="wrap" style="max-width:48rem">{faq_items(FAQ, open_first=True)}
-      <p style="margin-top:1.5rem"><a class="btn btn-primary" href="book.html">Request a booking</a></p>
+      <p style="margin-top:1.5rem"><a class="btn btn-primary" href="book.html">Book now</a></p>
     </div></section>'''
 
 
@@ -1044,7 +1068,7 @@ def contact_body():
         870, 934,
     ) + f'''<section class="section"><div class="wrap visit-grid">
       <div class="prose">
-        <h2>Talk to the garage</h2>
+        <h2>Call us</h2>
         <p><a href="{TEL}">{PHONE}</a><br><a href="{TEL_B}">{PHONE_B}</a></p>
         <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
         <p><a href="{WA}">WhatsApp {PHONE}</a></p>
@@ -1061,8 +1085,8 @@ def contact_body():
           </tbody>
         </table>
         <p>For an MOT, service, tyres or a repair, the booking form is the simplest way to send the registration and a preferred time. Calling is faster if the car is off the road today.</p>
-        <a class="btn btn-primary" href="book.html">Request a booking</a>
-        <h2>Getting here</h2>
+        <a class="btn btn-primary" href="book.html">Book now</a>
+        <h2>Find us</h2>
         <p>We are on Hanworth Road in Hounslow, TW4 5NP, between Hounslow and Whitton, and a short drive from Feltham. The blue and white fascia reads Woodlawn Auto Centre. There is space on the forecourt to pull in. If you are in a tall van, call first so we can confirm it is a Class 4 vehicle we can test.</p>
       </div>
       <iframe class="map" title="Map showing Woodlawn Auto Centre, 644 Hanworth Road, Hounslow TW4 5NP" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=644%20Hanworth%20Road%20Hounslow%20TW4%205NP&amp;z=16&amp;output=embed"></iframe>
@@ -1073,9 +1097,9 @@ def book_body():
     return f'''<section class="page-hero">
       <div class="wrap">
         {crumbs([("book.html", "Book")])}
-        <p class="eyebrow">Request a visit</p>
-        <h1>Book MOT, servicing, tyres or repairs</h1>
-        <p class="lede">Send the details and we will contact you to agree a time. The form does not reserve a slot by itself.</p>
+        <p class="eyebrow">Book online</p>
+        <h1>Book an MOT, service or repair</h1>
+        <p class="lede">Enter your reg, choose a service and a time, then add your details. We confirm by phone or email. This form does not reserve the slot until we confirm.</p>
       </div>
     </section>
     <section class="section">
@@ -1142,7 +1166,7 @@ PAGES = [
     {
         "file": "tyres.html",
         "title": "Tyres and wheel alignment in Hounslow | Woodlawn Auto Centre",
-        "description": "New and part-worn tyres fitted in Hounslow. Search by registration or tyre size, then request a quote. Computerised wheel alignment.",
+        "description": "New and part-worn tyres fitted in Hounslow. Search by registration or tyre size, then get a quote. Computerised wheel alignment.",
         "active": "services",
         "body": tyres_body(),
     },
@@ -1191,7 +1215,7 @@ PAGES = [
     {
         "file": "book.html",
         "title": "Book an MOT, service or repair | Woodlawn Auto Centre",
-        "description": "Request an MOT, service, tyres or repair at Woodlawn Auto Centre. We confirm the time by phone or email. The form does not reserve a slot on its own.",
+        "description": "Book an MOT, service, tyres or repair at Woodlawn Auto Centre. We confirm the time by phone or email. The form does not reserve the slot until we confirm.",
         "active": "book",
         "body": book_body(),
     },
@@ -1206,7 +1230,7 @@ def write_sitemap():
     xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" + "\n".join(urls) + "\n</urlset>\n"
     (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nSitemap: https://mowleed2000.github.io/autolawn/sitemap.xml\n",
+        "User-agent: *\nAllow: /\nDisallow: /research/\nSitemap: https://mowleed2000.github.io/autolawn/sitemap.xml\n",
         encoding="utf-8",
     )
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")

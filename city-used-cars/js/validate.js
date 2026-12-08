@@ -50,11 +50,13 @@
   }
 
   function parseDate(value) {
-    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(clean(value));
-    if (!match) return null;
-    var year = Number(match[1]);
-    var month = Number(match[2]);
-    var day = Number(match[3]);
+    var text = clean(value);
+    var iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    var uk = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(text);
+    if (!iso && !uk) return null;
+    var year = Number(iso ? iso[1] : uk[3]);
+    var month = Number(iso ? iso[2] : uk[2]);
+    var day = Number(iso ? iso[3] : uk[1]);
     var date = new Date(year, month - 1, day);
     if (
       date.getFullYear() !== year ||
@@ -80,23 +82,23 @@
     }
 
     var service = clean(data.service);
-    if (!service) errors.service = "Choose the work you need.";
+    if (!service) errors.service = "Choose a service.";
     else if (SERVICES.indexOf(service) === -1) errors.service = "Choose a service from the list.";
 
     var registration = clean(data.registration).toUpperCase().replace(/\s+/g, "");
-    if (!registration) errors.registration = "Enter the vehicle registration.";
+    if (!registration) errors.registration = "Enter your reg.";
     else if (!/^[A-Z0-9]{2,8}$/.test(registration) || !/[A-Z]/.test(registration)) {
-      errors.registration = "Enter the registration as it appears on the number plate.";
+      errors.registration = "Enter your reg as it appears on the number plate.";
     }
 
     var makeModel = clean(data.makeModel);
-    if (makeModel.length < 2) errors.makeModel = "Enter the make and model, for example Ford Focus.";
+    if (makeModel.length < 2) errors.makeModel = "Enter the make and model.";
     else if (makeModel.length > 60) errors.makeModel = "Make and model should be 60 characters or fewer.";
 
     var date = parseDate(data.date);
     var today = startOfDay(clock);
-    if (!clean(data.date)) errors.date = "Choose a preferred date.";
-    else if (!date) errors.date = "Enter a real date.";
+    if (!clean(data.date)) errors.date = "Choose a date.";
+    else if (!date) errors.date = "Enter the date as DD/MM/YYYY.";
     else if (date < today) errors.date = "That date has passed. Choose today or a later day.";
     else if (date.getDay() === 0) errors.date = "We are closed on Sundays. Choose Monday to Saturday.";
     else if (date.getTime() - today.getTime() > 1000 * 60 * 60 * 24 * 180) {
@@ -104,7 +106,7 @@
     }
 
     var time = clean(data.time);
-    if (!time) errors.time = "Choose a preferred time.";
+    if (!time) errors.time = "Choose a time.";
     else if (TIMES.indexOf(time) === -1) errors.time = "Choose a time between 09:00 and 17:00.";
     else if (date && startOfDay(date).getTime() === today.getTime()) {
       var parts = time.split(":");
@@ -115,13 +117,13 @@
     }
 
     var name = clean(data.name);
-    if (name.length < 2) errors.name = "Enter your name.";
+    if (name.length < 2) errors.name = "Enter your full name.";
     else if (name.length > 80) errors.name = "Name should be 80 characters or fewer.";
-    else if (!/[A-Za-z]/.test(name)) errors.name = "Enter the name we should ask for.";
+    else if (!/[A-Za-z]/.test(name)) errors.name = "Enter your full name.";
 
     var phone = clean(data.phone);
     var phoneDigits = digits(phone);
-    if (!phone) errors.phone = "Enter a phone number so we can confirm the visit.";
+    if (!phone) errors.phone = "Enter a UK phone number.";
     else if (phoneDigits.length < 10 || phoneDigits.length > 13 || !/^[0+]/.test(phone)) {
       errors.phone = "Enter a UK phone number, including the area code.";
     }

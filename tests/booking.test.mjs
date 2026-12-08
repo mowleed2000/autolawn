@@ -45,6 +45,9 @@ assert.match(validateBooking(valid({ date: "2026-12-13" }), now).errors.date, /S
 assert.match(validateBooking(valid({ date: "2026-12-07", time: "09:00" }), now).errors.time, /passed/i);
 assert.equal(validateBooking(valid({ date: "2026-12-07", time: "11:00" }), now).ok, true);
 assert.equal(validateBooking(valid({ date: "2026-02-31" }), now).ok, false);
+assert.equal(validateBooking(valid({ date: "08/12/2026" }), now).ok, true);
+assert.equal(validateBooking(valid({ date: "08/12/2026" }), now).value.date, "08/12/2026");
+assert.match(validateBooking(valid({ date: "32/12/2026" }), now).errors.date, /DD\/MM\/YYYY/);
 assert.equal(validateBooking(valid({ registration: "!!!!" }), now).ok, false);
 assert.equal(validateBooking(valid({ company: "http://spam.test" }), now).spam, true);
 assert.equal(TIMES[0], "09:00");
