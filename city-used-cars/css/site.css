@@ -150,6 +150,28 @@ p { margin: 0; }
 
 .brand img { width: 42px; height: 42px; }
 
+.brand img.brand-logo {
+  width: auto;
+  height: 52px;
+  max-width: 11.5rem;
+}
+
+.footer-logo {
+  width: auto;
+  height: 56px;
+  max-width: 12rem;
+  margin-bottom: 0.8rem;
+  background: var(--plate);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+}
+
+.hero-photo img[src*="shopfront"],
+.page-hero img[src*="shopfront"],
+.frame img[src*="shopfront"] {
+  object-position: center 28%;
+}
+
 .brand-name {
   display: block;
   font-family: var(--display);

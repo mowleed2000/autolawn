@@ -1,10 +1,10 @@
 # Photo sources
 
-The shopfront photograph is the garage’s own picture of 644 Hanworth Road. It has been cropped so a customer number plate is not shown.
+Photographs that show Woodlawn Auto Centre itself come from the business. The other photographs are freely licensed workshop and tyre pictures. Alt text for those does not claim the people in them are Woodlawn staff.
 
-The other photographs are real workshop and tyre pictures, downloaded and stored in this repository so the site does not depend on a hotlink. They are free to use under the licences on the source pages. Alt text describes the picture. It does not claim the people in stock photographs are Woodlawn staff.
-
-- Shopfront — Woodlawn Auto Centre, own photograph
+- Shopfront — Woodlawn Auto Centre, 644 Hanworth Road (`workshop-exterior.webp`)
+- Workshop interior — photo on the Woodlawn Auto Centre Google Business Profile, https://www.google.com/maps/place/Woodlawn+Auto+Centre/@51.4506852,-0.3784477,17z/data=!4m6!3m5!1s0x4876734a89def681:0xec03c845f01f9fb5 (`workshop-interior.webp`)
+- Recovery van — photo on the same Google Business Profile. The number plate has been cropped out (`recovery-van.webp`)
 - Car on a lift — Hyundai Motor Group, [Unsplash](https://unsplash.com/photos/a-car-on-a-lift-in-a-garage-NjnftJ6_QCo) (`mot-lift.jpg`)
 - Workshop with ramps — Mehmet Talha Onuk, [Unsplash](https://unsplash.com/photos/mechanics-working-on-automotive-repair-workshop-8t6tk7LYLrE) (`workshop-bay.jpg`)
 - Tyre machine — Xalo Mustafa, [Unsplash](https://unsplash.com/photos/person-mounting-car-tire-in-workshop-45oilnNreRE) (`tyre-changer.jpg`)
