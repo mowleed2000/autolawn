@@ -61,7 +61,7 @@ SCHEMA = {
     "@context": "https://schema.org",
     "@type": ["AutoRepair", "LocalBusiness"],
     "name": "City Used Cars Ltd",
-    "image": f"{SITE}/assets/images/workshop-bay.jpg",
+    "image": f"{SITE}/assets/images/shopfront.webp",
     "@id": f"{SITE}/#garage",
     "url": f"{SITE}/",
     "telephone": "+442089651190",
@@ -166,11 +166,7 @@ def chrome(active):
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <img src="assets/images/favicon.svg" alt="" width="42" height="42">
-        <span>
-          <span class="brand-name">City Used Cars</span>
-          <span class="brand-tag">MOT centre · Park Royal</span>
-        </span>
+        <img class="brand-logo" src="assets/images/logo.png" alt="City Used Cars" width="180" height="60">
       </a>
       <nav class="desktop-nav" aria-label="Primary">{''.join(desktop)}</nav>
       <div class="header-actions">
@@ -190,6 +186,7 @@ def footer():
     return f'''<footer class="site-footer">
     <div class="wrap footer-grid">
       <div>
+        <img class="footer-logo" src="assets/images/logo.png" alt="City Used Cars" width="180" height="60">
         <h2>City Used Cars Ltd</h2>
         <p>Motor maintenance and repair at 13A Johnsons Way, Park Royal, London NW10 7PF. Company 06170292, incorporated 19 March 2007.</p>
       </div>
@@ -251,9 +248,9 @@ def layout(page):
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_GB">
   <meta property="og:site_name" content="City Used Cars Ltd">
-  <meta property="og:image" content="{SITE}/assets/images/workshop-bay.jpg">
+  <meta property="og:image" content="{SITE}/assets/images/shopfront.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
   <script type="application/ld+json">
@@ -463,7 +460,7 @@ def index_body():
         </ul>
       </div></div>
       <div class="hero-photo">
-        {img("assets/images/workshop-bay.jpg", "A bright vehicle workshop with cars on ramps and a two-post lift", 1400, 706, eager=True)}
+        {img("assets/images/shopfront.webp", "City Used Cars at 13A Johnsons Way, with the servicing and repairs sign above the workshop door", 1600, 1040, eager=True)}
       </div>
     </section>
     <div class="wrap">
@@ -516,7 +513,7 @@ def index_body():
       </div>
     </div></section>
     <section class="section"><div class="wrap split">
-      <div class="frame">{img("assets/images/workshop-bay.jpg", "Interior of a vehicle workshop with lifts and ramps", 1400, 706)}</div>
+      <div class="frame">{img("assets/images/shopfront.webp", "The City Used Cars workshop entrance on Johnsons Way, Park Royal", 1600, 1040)}</div>
       <div class="prose">
         <p class="eyebrow">The company</p>
         <h2>City Used Cars Ltd</h2>
@@ -565,9 +562,9 @@ def about_body():
         "Company 06170292",
         "City Used Cars Ltd",
         "A Park Royal garage, established on 19 March 2007. MOT tests, servicing, tyres and repairs at 13A Johnsons Way.",
-        "assets/images/workshop-bay.jpg",
-        "A vehicle workshop with lifts",
-        1400, 706,
+        "assets/images/shopfront.webp",
+        "City Used Cars shopfront at 13A Johnsons Way, Park Royal",
+        1600, 1040,
         f'<div class="btn-row"><a class="btn btn-primary" href="book.html">Book now</a><a class="btn btn-secondary" href="contact.html">Find us</a></div>',
     ) + f'''<section class="section"><div class="wrap split"><div class="prose">
       <h2>The garage</h2>
@@ -859,9 +856,9 @@ def contact_body():
         "NW10 7PF",
         "Call or visit",
         "13A Johnsons Way, Park Royal. Monday to Saturday, 9:00–17:30. Sunday closed.",
-        "assets/images/workshop-bay.jpg",
-        "A workshop with vehicle lifts and service ramps",
-        1400, 706,
+        "assets/images/shopfront.webp",
+        "City Used Cars at 13A Johnsons Way, Park Royal, with the servicing and repairs sign over the door",
+        1600, 1040,
     ) + f'''<section class="section"><div class="wrap visit-grid">
       <div class="prose">
         <h2>Call us</h2>

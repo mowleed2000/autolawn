@@ -726,6 +726,19 @@ def about_body():
     <section class="section" style="background:var(--paper)">
       <div class="wrap">
         <div class="section-head">
+          <p class="eyebrow">The premises</p>
+          <h2>The garage on Hanworth Road</h2>
+        </div>
+        <div class="photo-gallery">
+          {img("assets/images/workshop-exterior.webp", "Woodlawn Auto Centre shopfront at 644 Hanworth Road, with the MOT and tyre signs above the bay", 870, 934)}
+          {img("assets/images/workshop-interior.webp", "Tyre racks and a car on the lift inside Woodlawn Auto Centre", 1200, 1600)}
+          {img("assets/images/recovery-van.webp", "The Woodlawn Recovery van, lettered with the garage name and phone numbers", 480, 576)}
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
           <p class="eyebrow">In their words</p>
           <h2>Rated 4.4 from 213+ Google reviews</h2>
         </div>
@@ -751,9 +764,9 @@ def services_body():
         "All under one roof",
         "Garage services in Hounslow",
         "From a straightforward MOT to tyres, servicing and repairs. Every job starts with a conversation about what the car actually needs.",
-        "assets/images/workshop-bay.jpg",
-        "A bright workshop with cars on ramps and a vehicle lift",
-        1400, 706,
+        "assets/images/workshop-interior.webp",
+        "The workshop at Woodlawn Auto Centre, with tyre racks along the wall and a car raised on the lift",
+        1200, 1600,
     ) + f'''<section class="section"><div class="wrap"><div class="cards">{''.join(items)}</div></div></section>'''
 
 
@@ -1006,9 +1019,9 @@ def faq_body():
         "Straight answers",
         "Frequently asked questions",
         "MOTs, tyres, servicing and how the booking form works. If your question is not here, call the garage.",
-        "assets/images/workshop-bay.jpg",
-        "Workshop interior with vehicle lifts and service ramps",
-        1400, 706,
+        "assets/images/workshop-interior.webp",
+        "Inside Woodlawn Auto Centre at 644 Hanworth Road, looking towards the tyre racks and the vehicle lift",
+        1200, 1600,
     ) + f'''<section class="section"><div class="wrap" style="max-width:48rem">{faq_items(FAQ, open_first=True)}
       <p style="margin-top:1.5rem"><a class="btn btn-primary" href="book.html">Book now</a></p>
     </div></section>'''
